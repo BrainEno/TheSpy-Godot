@@ -90,8 +90,12 @@ func _test_all_content_execution() -> void:
 		_check(str(opened.get("active_dialogue_node_id", "")) == str(node_id), "open every dialogue node: " + str(node_id))
 		for choice in Data.node(str(node_id)).get("choices", []):
 			var choice_id := str(choice.get("id", ""))
+			var choice_state: Dictionary = opened.duplicate(true)
+			var transition_scene := str(choice.get("transitionScene", ""))
+			if transition_scene != "":
+				choice_state["scene"] = "rental" if transition_scene != "rental" else "district"
 			for dice in [[6, 6], [1, 1]]:
-				var result := Rules.apply_dialogue_choice(opened, choice, null, dice)
+				var result := Rules.apply_dialogue_choice(choice_state, choice, null, dice)
 				_check(result.has("next_state") and result["next_state"] is Dictionary, "execute choice " + choice_id + " with " + str(dice))
 				_check(result.has("roll") and result.has("scene_changed") and result.has("teleport_to"), "choice result shape: " + choice_id)
 				var next_state: Dictionary = result["next_state"]
