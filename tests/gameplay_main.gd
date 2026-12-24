@@ -56,7 +56,6 @@ func _run() -> void:
 	await process_frame
 	_check(str(app.state.get("phase", "")) == "title", "game boots to title")
 
-	print("GAMEPLAY PHASE: start")
 	app._start_new()
 	await process_frame
 	_check(str(app.state.get("phase", "")) == "playing", "new game enters playing phase")
@@ -64,7 +63,6 @@ func _run() -> void:
 	_check(app.sound.music_stream != null, "procedural soundtrack is generated")
 
 	# Real controller interaction and a non-check dialogue branch.
-	print("GAMEPLAY PHASE: rental dialogue")
 	app._on_world_interact("rental_landlord")
 	await process_frame
 	_check(Rules.as_text(app.state.get("active_dialogue_node_id")) == "sc0_landlord_clash", "landlord interaction opens dialogue")
@@ -80,7 +78,6 @@ func _run() -> void:
 	_check(not app.ui.dialogue_panel.visible, "closed dialogue panel is hidden")
 
 	# Actual disk save, mutation, and load through the controller.
-	print("GAMEPLAY PHASE: save and load")
 	app._save_slot({"slot_id": "slot_1", "label": "测试手动档案"})
 	await process_frame
 	var saved_slot := _find_slot(app.save_slots, "slot_1")
@@ -99,7 +96,6 @@ func _run() -> void:
 	_check(FileAccess.file_exists(app.settings_path), "settings file exists on disk")
 
 	# Three complete ending routes, including deterministic white checks.
-	print("GAMEPLAY PHASE: water ending")
 	app._jump_zone("house")
 	await process_frame
 	app._on_world_interact("house_notebook_table")
@@ -111,7 +107,6 @@ func _run() -> void:
 	_check(str(app.state.get("ending_id", "")) == "waterlogged_retirement", "water ending id is correct")
 	_check(app.ui.modal_layer.visible, "water ending modal is visible")
 
-	print("GAMEPLAY PHASE: S ending")
 	app._start_new()
 	app._jump_zone("house")
 	await process_frame
@@ -126,7 +121,6 @@ func _run() -> void:
 	_check(str(app.state.get("ending_id", "")) == "s_perspective_departure", "S perspective ending is reachable")
 	_check(str(app.state.get("perspective", "")) == "S", "S ending switches perspective")
 
-	print("GAMEPLAY PHASE: recursive ending")
 	app._start_new()
 	app._jump_zone("house")
 	await process_frame
@@ -149,12 +143,8 @@ func _run() -> void:
 	_check(str(app.state.get("ending_id", "")) == "recursive_gatekeeper", "recursive ending is reachable")
 
 	# Open every authored interactable through the real controller and close it.
-	print("GAMEPLAY PHASE: all interactables")
 	app._start_new()
-	app.world.set_process(false)
-	app.ui.set_process(false)
 	for definition in Data.get_list("interactables"):
-		print("GAMEPLAY INTERACTABLE: " + str(definition.get("id", "")))
 		var interactable_id := str(definition.get("id", ""))
 		var target_scene := str(definition.get("scene", "district"))
 		if str(app.world.active_scene_id) != target_scene:
@@ -162,22 +152,14 @@ func _run() -> void:
 			app._jump_zone(zone)
 			await process_frame
 		var expected_node := Rules.resolve_interactable_node_id(app.state, definition)
-		print("GAMEPLAY STEP: " + interactable_id + " open")
 		app._on_world_interact(interactable_id)
-		print("GAMEPLAY STEP: " + interactable_id + " opened")
 		await process_frame
-		print("GAMEPLAY STEP: " + interactable_id + " frame")
 		_check(Rules.as_text(app.state.get("active_dialogue_node_id")) == expected_node, "controller opens " + interactable_id)
 		_check(str(app.world.active_interactable_id) == interactable_id, "world interaction pose for " + interactable_id)
 		app._on_ui_action("close_dialogue", null)
-		print("GAMEPLAY STEP: " + interactable_id + " closed")
 		await process_frame
-		print("GAMEPLAY STEP: " + interactable_id + " done")
 
-	app.world.set_process(true)
-	app.ui.set_process(true)
 	# Companion staging: finale sofa, then the live walk/drop/prone sequence.
-	print("GAMEPLAY PHASE: companion")
 	app._start_new()
 	app.state["flags"].append("flag_ready_final_gate")
 	app._jump_zone("village")

@@ -52,31 +52,6 @@ jobs:
             exit "$status"
           fi
       - name: Exercise gameplay and all endings
-        shell: bash
-        run: |
-          set +e
-          output="$(timeout 180s godot --headless --audio-driver Dummy --rendering-method gl_compatibility --path . --script res://tests/gameplay_main.gd 2>&1)"
-          status=$?
-          printf '%s\n' "$output" | tee "$RUNNER_TEMP/gameplay.log"
-          if [ "$status" -ne 0 ]; then
-            python3 tests/ci_log.py "$RUNNER_TEMP/gameplay.log"
-            exit "$status"
-          fi
-      - name: Publish gameplay diagnostics
-        if: always()
-        shell: bash
-        run: |
-          if [ -f "$RUNNER_TEMP/gameplay.log" ]; then
-            {
-              echo '### Gameplay diagnostics'
-              echo '```text'
-              if [ -f "$RUNNER_TEMP/gameplay.log.clean" ]; then
-                cat "$RUNNER_TEMP/gameplay.log.clean"
-              else
-                cat "$RUNNER_TEMP/gameplay.log"
-              fi
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+        run: timeout 120s godot --headless --audio-driver Dummy --rendering-method gl_compatibility --path . --script res://tests/gameplay_main.gd
       - name: Run content integrity tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
