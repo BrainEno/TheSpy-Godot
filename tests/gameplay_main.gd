@@ -203,9 +203,11 @@ func _run() -> void:
 		app.sound.set_zone(str(zone))
 		_check(str(app.sound.current_zone) == str(zone), "soundtrack zone switches to " + str(zone))
 
+	var settings_path := app.settings_path
+	var save_path := app.save_path
 	app.queue_free()
 	await process_frame
-	_remove_user_file(app.settings_path)
-	_remove_user_file(app.save_path)
+	_remove_user_file(settings_path)
+	_remove_user_file(save_path)
 	print("THE SPY GAMEPLAY: %d failure(s)" % failures)
 	quit(0 if failures == 0 else 1)
