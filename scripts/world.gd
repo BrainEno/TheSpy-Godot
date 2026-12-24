@@ -572,7 +572,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if phase != "playing" or modal_blocking:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		var mouse_position := event.position
+		var mouse_position: Vector2 = event.position
 		# Marker buttons are also available in the UI; this catches clicks on the
 		# sculptural diamond itself when the UI layer is transparent.
 		for marker in get_markers():

@@ -718,7 +718,7 @@ func _build_zones_tab() -> void:
 		_label(copy, "%s · %s" % [str(zone.get("chapter", "")), str(zone.get("timeLabel", ""))], 12, Color("6e6659"))
 		_label(copy, str(zone.get("title", zone_id)), 17, Color("1b1916"), true)
 		_label(copy, str(zone.get("ambientNote", "")), 13, Color("4f4940"), true)
-		var current := str(state.get("current_zone", "")) == zone_id
+		var current: bool = str(state.get("current_zone", "")) == str(zone_id)
 		var button := _button(copy, "当前所在" if current else "前往此处", "zone_jump", zone_id)
 		button.disabled = current
 
