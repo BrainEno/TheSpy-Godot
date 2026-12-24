@@ -163,11 +163,11 @@ func _test_barks_and_check_visibility() -> void:
 	_check(Rules.check_passive_bark(state, -2.4, 1.8).is_empty(), "spatial bark never duplicates")
 	var white_state := Rules.open_dialogue_node(Rules.create_initial_game_state(), "sc1_bus_stop", "bus_stop_pole")
 	var white: Dictionary = Data.node("sc1_bus_stop")["choices"][0]
-	var white_result: Dictionary = Rules.apply_dialogue_choice(white_state, white)
+	var white_result: Dictionary = Rules.apply_dialogue_choice(white_state, white, null, [1, 1])
 	_check(Rules.is_choice_visible(white_result["next_state"], white), "white check remains retryable")
 	var red_state := Rules.open_dialogue_node(Rules.create_initial_game_state(), "sc2_s_peering", "s_peering_wall")
 	var red: Dictionary = Data.node("sc2_s_peering")["choices"][0]
-	var red_result: Dictionary = Rules.apply_dialogue_choice(red_state, red)
+	var red_result: Dictionary = Rules.apply_dialogue_choice(red_state, red, null, [1, 1])
 	_check(not Rules.is_choice_visible(red_result["next_state"], red), "red check locks after failure")
 
 func _test_bounds_and_companion() -> void:

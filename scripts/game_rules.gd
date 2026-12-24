@@ -463,7 +463,7 @@ static func open_dialogue_node(state: Dictionary, node_id: String, interactable_
 	next["last_roll"] = roll.duplicate(true) if roll is Dictionary else null
 	return next
 
-static func apply_dialogue_choice(state: Dictionary, choice: Dictionary, rng: RandomNumberGenerator = null) -> Dictionary:
+static func apply_dialogue_choice(state: Dictionary, choice: Dictionary, rng: RandomNumberGenerator = null, forced_dice: Array = []) -> Dictionary:
 	var next := state.duplicate(true)
 	var items := _array(next.get("items", [])).duplicate()
 	var add_item := str(choice.get("addItem", ""))
@@ -516,7 +516,11 @@ static func apply_dialogue_choice(state: Dictionary, choice: Dictionary, rng: Ra
 	var teleport_to: Variant = choice.get("teleportTo", null)
 	if choice.has("check"):
 		var check := _dict(choice["check"])
-		var roll := resolve_skill_check(next, check, rng)
+		var roll: Dictionary
+		if forced_dice.size() >= 2:
+			roll = _make_roll(next, check, int(forced_dice[0]), int(forced_dice[1]))
+		else:
+			roll = resolve_skill_check(next, check, rng)
 		var check_xp := _add_xp(next, 20 if bool(roll["success"]) else 5)
 		next["xp"] = check_xp["xp"]
 		next["skill_points"] = check_xp["skill_points"]
