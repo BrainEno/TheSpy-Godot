@@ -76,7 +76,7 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
-	var key := event.physical_keycode
+	var key: int = event.physical_keycode
 	if key == 0:
 		key = event.keycode
 	# Escape closes the topmost modal before it pauses the game.
@@ -232,7 +232,7 @@ func _on_world_zone(zone: String, x: float, z: float) -> void:
 	var discovery := Rules.zone_discovery_flag(zone)
 	if discovery != "" and not state["flags"].has(discovery):
 		state["flags"].append(discovery)
-	var finale := zone == "village" and state["flags"].has("flag_ready_final_gate")
+	var finale: bool = zone == "village" and bool(state["flags"].has("flag_ready_final_gate"))
 	state["day_time_label"] = "清晨七点前 · 灰色阴天" if finale else str(Data.zone(zone).get("timeLabel", ""))
 	sound.set_zone(zone)
 	_after_state_changed()
