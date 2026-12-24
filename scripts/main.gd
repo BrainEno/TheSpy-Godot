@@ -457,7 +457,7 @@ func _jump_zone(zone_id: String) -> void:
 	current_modal = ""
 	ui.force_close_modal()
 	world.game_state = state
-	var wants_finale := target_scene == "district" and state["flags"].has("flag_ready_final_gate")
+	var wants_finale: bool = target_scene == "district" and bool(state["flags"].has("flag_ready_final_gate"))
 	if world.active_scene_id != target_scene or bool(world.is_finale_sofa) != wants_finale:
 		world.load_scene(target_scene, wants_finale, Vector2(x, z))
 	else:
