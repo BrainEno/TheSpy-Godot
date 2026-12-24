@@ -151,6 +151,8 @@ func _run() -> void:
 	# Open every authored interactable through the real controller and close it.
 	print("GAMEPLAY PHASE: all interactables")
 	app._start_new()
+	app.world.set_process(false)
+	app.ui.set_process(false)
 	for definition in Data.get_list("interactables"):
 		print("GAMEPLAY INTERACTABLE: " + str(definition.get("id", "")))
 		var interactable_id := str(definition.get("id", ""))
@@ -167,6 +169,8 @@ func _run() -> void:
 		app._on_ui_action("close_dialogue", null)
 		await process_frame
 
+	app.world.set_process(true)
+	app.ui.set_process(true)
 	# Companion staging: finale sofa, then the live walk/drop/prone sequence.
 	print("GAMEPLAY PHASE: companion")
 	app._start_new()
