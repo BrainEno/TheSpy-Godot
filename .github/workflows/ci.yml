@@ -59,7 +59,7 @@ jobs:
           status=$?
           printf '%s\n' "$output" | tee "$RUNNER_TEMP/gameplay.log"
           if [ "$status" -ne 0 ]; then
-            printf '%s' "$output" | python3 -c 'import sys; [print("::error::" + line.replace("%", "%25").replace("\\r", "%0D")) for line in sys.stdin.read().splitlines()]'
+            printf '%s' "$output" | python3 -c 'import sys; lines=sys.stdin.read().splitlines(); keys=("GAMEPLAY", "SCRIPT ERROR", "Parse Error", "Compile Error", "FAIL:", "Invalid access", "Cannot infer", "Process completed"); selected=[line for line in lines if any(key in line for key in keys)]; [print("::error::" + line.replace("%", "%25").replace("\\r", "%0D")) for line in selected[-30:]]'
             exit "$status"
           fi
       - name: Publish gameplay diagnostics
