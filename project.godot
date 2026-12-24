@@ -1,0 +1,30 @@
+; Engine configuration file.
+; The Spy — Godot port of the web prototype.
+config_version=5
+
+[application]
+config/name="间谍 — THE SPY"
+config/description="一部改编自同名中篇小说的 2.5D 后现代文学侦探游戏。"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.075, 0.07, 0.06, 1)
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[audio]
+driver/enable_input=false
+
+[gui]
+theme/default_font_multichannel_signed_distance_field=true

@@ -1,0 +1,3294 @@
+{
+  "skills": {
+    "groundology": {
+      "id": "groundology",
+      "name": "地面学",
+      "enName": "GROUNDOLOGY",
+      "subtitle": "琐碎凝视 · 裂纹与卵石",
+      "color": "#e06b58",
+      "description": "盯着被行人踩得松动倾斜的深红地砖、水泥补丁与三株杂草。细节在出现时格外真实，哪怕写进报告显得多余。",
+      "baseLevel": 4
+    },
+    "shadowcraft": {
+      "id": "shadowcraft",
+      "name": "影子学",
+      "enName": "SHADOWCRAFT",
+      "subtitle": "装腔作势 · 巡查的姿态",
+      "color": "#63b0b5",
+      "description": "靠在公交站牌的铁杆前，两臂紧抱，两腿一前一后地叉开，用故作停顿的格言维系那点所剩不多的陌生感。",
+      "baseLevel": 4
+    },
+    "inertia": {
+      "id": "inertia",
+      "name": "停驻意志",
+      "enName": "INERTIA",
+      "subtitle": "怠惰 · 刹车片与沙发",
+      "color": "#dfb25a",
+      "description": "你什么都缺，缺配枪、缺经费、缺正式许可，就是不缺停下来不动的意志。只要一直坐着，灯总会有人去关。",
+      "baseLevel": 3
+    },
+    "paranoia": {
+      "id": "paranoia",
+      "name": "狭缝疑心",
+      "enName": "PARANOIA",
+      "subtitle": "窥视 · 悉悉簌簌的脚步",
+      "color": "#a497cc",
+      "description": "感觉有人在盯着你，或者S正在背后舔嘴唇。这狗屁事情你越想远离，疑虑就越像稻草，在背后越堆越高。",
+      "baseLevel": 3
+    }
+  },
+  "zones": {
+    "rental": {
+      "title": "阁楼出租屋 · 14 室",
+      "enTitle": "HOARDER ATTIC FLAT № 14",
+      "chapter": "BYT 14",
+      "timeLabel": "第一天 · 驱逐前夕",
+      "ambientNote": "旧报纸垒成摇摇欲坠的高塔，挂面捆与无盖塑料瓶堵住走廊。房东攥着生锈钥匙站在垃圾山后面。",
+      "teleport": {
+        "scene": "rental",
+        "x": -2.4,
+        "z": 1.8
+      }
+    },
+    "street": {
+      "title": "第四辖区 · 外围大道",
+      "enTitle": "OBVOD IV · PERIPHERY AVENUE",
+      "chapter": "OBVOD IV",
+      "timeLabel": "阴翳正午",
+      "ambientNote": "剥落的灰泥立面、沿街棚摊与松动倾斜的深红地砖。",
+      "teleport": {
+        "scene": "district",
+        "x": -12,
+        "z": 24
+      }
+    },
+    "underpass": {
+      "title": "高架桥洞 · 下层通道",
+      "enTitle": "VIADUCT UNDERPASS",
+      "chapter": "SEKTOR II",
+      "timeLabel": "桥底阴凉",
+      "ambientNote": "巨大混凝土桥墩遮断了天空。搬离旧住处后，你们在硬地上醒来揉搓骨头。",
+      "teleport": {
+        "scene": "district",
+        "x": -31,
+        "z": 4
+      }
+    },
+    "railway": {
+      "title": "荒草滩 · 干渠与铁道",
+      "enTitle": "OVERGROWN SCRUBLAND & RAIL EMBANKMENT",
+      "chapter": "LINIE III",
+      "timeLabel": "午后燥热",
+      "ambientNote": "没膝的野芦苇、荆棘灌木丛与泥洼阻隔着镇与村，前方是干涸水泥沟渠、绿色铁网与梯形路基。",
+      "teleport": {
+        "scene": "district",
+        "x": 8,
+        "z": -4.5
+      }
+    },
+    "village": {
+      "title": "北界哨岗 · 下陷院落",
+      "enTitle": "NORTH CHECKPOINT & SUNKEN COURTS",
+      "chapter": "KONTROLA V",
+      "timeLabel": "暮色渐沉",
+      "ambientNote": "看门人坐着马扎像一座岗亭；路基高过两旁矮房三四米，灰色厂房玻璃发绿。",
+      "teleport": {
+        "scene": "district",
+        "x": 17,
+        "z": -31
+      }
+    },
+    "house": {
+      "title": "空置公寓 · 304 室",
+      "enTitle": "VACANT FLAT № 304",
+      "chapter": "BYT 304",
+      "timeLabel": "灰白清晨",
+      "ambientNote": "屋里什么也没有，除了高处走动的圆角方钟、歪头黑风扇、断线电话和桌上的黑皮本。",
+      "teleport": {
+        "scene": "house",
+        "x": -3.2,
+        "z": 2.4
+      }
+    }
+  },
+  "clues": {
+    "eviction_ledger": {
+      "id": "eviction_ledger",
+      "title": "房东的缺页租账与压扁死猫",
+      "pageRef": "p.01",
+      "zone": "rental",
+      "summary": "房东指责你们偷拿了挂面并弄塌了1989年的报纸堆，而你们在蚊帐后面翻出一只被压成薄片的干硬死猫。",
+      "quote": "“搬出去！连你们脚底粘走的报纸碎屑都要折算成房租！”"
+    },
+    "bureau_frequency": {
+      "id": "bureau_frequency",
+      "title": "第四局内线与无抬头派遣函",
+      "pageRef": "p.05",
+      "zone": "rental",
+      "summary": "墙上胶木电话拨通第四局后，听筒里只有总机空转的电流声、女上司敲击桌面的哒哒声，以及一句未批复的差旅报销。",
+      "quote": "“不论结果如何，先去北界看看——经费要等预算委重组。”"
+    },
+    "scrubland_cipher": {
+      "id": "scrubland_cipher",
+      "title": "荒草滩里的第四局锈蚀接线盒",
+      "pageRef": "p.21",
+      "zone": "railway",
+      "summary": "半人高的野芦苇和荆棘灌木间立着一只生锈的金属接线盒，漆着早已解散的“OBVOD IV”编号，说明你们并非第一批被派到这里的失踪外勤。",
+      "quote": "荒草长得比人腰还高，走过去就像在跟一整片被遗弃的共和国肉搏。"
+    },
+    "loose_red_bricks": {
+      "id": "loose_red_bricks",
+      "title": "深红地砖与两块卵石",
+      "pageRef": "p.03",
+      "zone": "street",
+      "summary": "斜线裂纹贯穿地砖，两块裹在水泥里的卵石被反复踩踏，却怎么踢也踢不出来。",
+      "quote": "一切都还没有被放大到如此无聊的程度过，日复一日地。"
+    },
+    "shadow_prescription": {
+      "id": "shadow_prescription",
+      "title": "今日处方：影子对人很忠诚",
+      "pageRef": "p.07",
+      "zone": "street",
+      "summary": "在公交站牌前对S一字一顿开出的诊断，S默默掏出小本子记了下来。",
+      "quote": "地面是一个地方真正的基础，它承载了所有的影子。"
+    },
+    "absurd_survey": {
+      "id": "absurd_survey",
+      "title": "街面问卷记录（三份）",
+      "pageRef": "p.13",
+      "zone": "street",
+      "summary": "拦下赶路的人，问了些最基础、最无关紧要的问题，得到一堆支支吾吾、比提问更荒谬的回答。",
+      "quote": "倒不如问地球明明是圆的，地面看起来为什么却是平的。"
+    },
+    "street_stalls_slope": {
+      "id": "street_stalls_slope",
+      "title": "上坡尽头的网吧与菜摊",
+      "pageRef": "p.16",
+      "zone": "street",
+      "summary": "拐进右边沿上坡走到街道尽头，三轮与摩托占去大半路面，菜摊与衣摊夹在路和人行道之间。",
+      "quote": "在本地人眼里，我们不过是令人费解甚或不齿的闲散人士。"
+    },
+    "landlord_dead_cat": {
+      "id": "landlord_dead_cat",
+      "title": "桥洞硬地与房东的扁猫",
+      "pageRef": "p.19",
+      "zone": "underpass",
+      "summary": "搬出房东那座堆满无盖瓶子与压扁死猫的垃圾山后，你们在立交桥洞里睡惯了硬地。",
+      "quote": "是被压死的，还是死了之后被压扁的，没有太大区别。区别改变不了尸体的形状。"
+    },
+    "unlocked_fence_gate": {
+      "id": "unlocked_fence_gate",
+      "title": "干渠铁网洞与没上锁的活动门",
+      "pageRef": "p.24",
+      "zone": "railway",
+      "summary": "水泥沟渠与土沟交界处被老虎钳掰开了一个洞；往前走十几分钟却有扇编得规规矩矩、根本没上锁的活动门。",
+      "quote": "“这种门往往是上了锁的。”S拉了一把，门开了。"
+    },
+    "zombie_meat_diner": {
+      "id": "zombie_meat_diner",
+      "title": "左拐第三家的饭馆",
+      "pageRef": "p.31",
+      "zone": "village",
+      "summary": "看门人推荐的“还可以”的馆子。去年吃过：没颜色的僵尸肉、清汤寡水泛油花、一点盐味儿没有。",
+      "quote": "很明显，他已经把我忘了。"
+    },
+    "s_peering_slit": {
+      "id": "s_peering_slit",
+      "title": "趴在路面的S与三层细缝",
+      "pageRef": "p.46",
+      "zone": "village",
+      "summary": "S像战壕里的士兵一样贴在水泥路上挪动，透过屋檐与窗框的三四次细缝叠加，死盯着院子里面的人。",
+      "quote": "事实就是这样，要看人而不是地板，更不是什么该死的影子。"
+    },
+    "geology_cover_story": {
+      "id": "geology_cover_story",
+      "title": "地质队初勘话术",
+      "pageRef": "p.52",
+      "zone": "village",
+      "summary": "向看门人谎称是地质队初勘：“你在测距，我在取样。”嘴上说着买锤子和卷尺，第二天却依然空手而来。",
+      "quote": "去年就有过地质队。"
+    },
+    "wall_clock_and_fan": {
+      "id": "wall_clock_and_fan",
+      "title": "圆角方钟与歪头电风扇",
+      "pageRef": "p.71",
+      "zone": "house",
+      "summary": "女上司老屋里唯二的存在。钟从不停，只对着我走；电线垂在地板上蜷曲得像老了，僵化了。",
+      "quote": "我希望没有钟。我要把刻在脑子里的钟表挖出来，报废。"
+    },
+    "thin_notebook_pages": {
+      "id": "thin_notebook_pages",
+      "title": "变薄的黑皮笔记本（p.13 / p.103）",
+      "pageRef": "p.103",
+      "zone": "house",
+      "summary": "硬封皮夹着稀稀拉拉的纸：电话号码、公式、乱画的线、标着页码的摘抄，中间被一毫米一毫米撕掉了好几页。",
+      "quote": "这本子薄得不像话，像拔光了毛的落汤鸡，甚至，板鸭。"
+    },
+    "superior_desk_taps": {
+      "id": "superior_desk_taps",
+      "title": "听筒里的敲桌声",
+      "pageRef": "p.88",
+      "zone": "house",
+      "summary": "女上司极少给指示，多半是沉默、叹气、手指敲击木桌，然后挂断。自从知道电话费不好报销，我不再打了。",
+      "quote": "最多的指示是：不论结果如何先去试试。"
+    },
+    "recursive_mayor_note": {
+      "id": "recursive_mayor_note",
+      "title": "村口绒布沙发上的对话",
+      "pageRef": "p.114",
+      "zone": "village",
+      "summary": "看门人套着黑色面包服瘫在暗红菱形绒布沙发上。谁雇了你？村长。谁是村长？我。",
+      "quote": "“是这样吗？”“就这么回事儿。”"
+    }
+  },
+  "thoughts": {
+    "shadow_loyalty": {
+      "id": "shadow_loyalty",
+      "title": "影子对人很忠诚",
+      "subtitle": "处方 01 · 站牌下的格言",
+      "prescription": "把食指抵在眼皮底下左右移动，把一句话拆成四次停顿说出口。只要你够庄严，S就会把它当成药方抄进本子。但千万别补充后半句——人对影子可不一定忠诚。",
+      "effectText": "影子学 +1 · 对路人与看门人装腔作势时更稳妥",
+      "skillBonus": {
+        "shadowcraft": 1
+      }
+    },
+    "ground_as_foundation": {
+      "id": "ground_as_foundation",
+      "title": "地面承载所有的影子",
+      "subtitle": "处方 02 · 琐碎放大镜",
+      "prescription": "不想关注整体，只想在意细节。把一颗嵌死在水泥里的卵石放大到令人发指的无聊程度，你就暂时不必抬头看那些迎面走来的行人。",
+      "effectText": "地面学 +1 · 开启“凝视模式”时容易发现隐蔽细节",
+      "skillBonus": {
+        "groundology": 1
+      }
+    },
+    "geology_method": {
+      "id": "geology_method",
+      "title": "地质队初勘法",
+      "subtitle": "处方 03 · 锤子与卷尺",
+      "prescription": "不需要真正的全站仪，也不需要真的去五金店买锤子和卷尺。只要记住两个词：“测距”和“取样”。这行也是体力活儿，名字唬人罢了。",
+      "effectText": "影子学 +1，停驻意志 +1 · 应对盘问的万能掩护",
+      "skillBonus": {
+        "shadowcraft": 1,
+        "inertia": 1
+      }
+    },
+    "retirement_sofa": {
+      "id": "retirement_sofa",
+      "title": "别人的黑色皮沙发",
+      "subtitle": "处方 04 · 原地退役",
+      "prescription": "如果退休了买不起沙发，就在别人的沙发里躺下来，直到被那人发现、被驱赶。把脑子里的钟表挖出来报废，停下不动本就是你的天赋。",
+      "effectText": "停驻意志 +2 · 看清屋里的虚空与自己的局促",
+      "skillBonus": {
+        "inertia": 2
+      }
+    },
+    "hoard_safety": {
+      "id": "hoard_safety",
+      "title": "东西是不懂背叛的",
+      "subtitle": "处方 05 · 挂面与破烂",
+      "prescription": "以前那伙朋友有的跑了，有的死了。屋里堆满破烂时谁也不敢收拾——太勤快就像是在埋怨别人。你躲在每一样东西后面，饿了就煮挂面，软一点或硬一点。",
+      "effectText": "狭缝疑心 +2 · 听见屋外的脚步声与纸页被撕开的声音",
+      "skillBonus": {
+        "paranoia": 2
+      }
+    },
+    "bureau_ghost": {
+      "id": "bureau_ghost",
+      "title": "第四局的空壳编制",
+      "subtitle": "处方 06 · 无休止的外派",
+      "prescription": "共和国破产后，派你来这里的第四调查局早已搬离了旧大楼。也许根本没有人等着验收报告——但只要听筒里还有敲桌声，你就还得假装自己仍在执勤。",
+      "effectText": "狭缝疑心 +1，停驻意志 +1 · 对上级的沉默产生免疫",
+      "skillBonus": {
+        "paranoia": 1,
+        "inertia": 1
+      }
+    }
+  },
+  "endings": {
+    "waterlogged_retirement": {
+      "id": "waterlogged_retirement",
+      "code": "归档 · 终局甲",
+      "title": "原地退役与湿透的本子",
+      "subtitle": "WATERLOGGED NOTEBOOK / IN-PLACE RETIREMENT",
+      "stamp": "只 知 道 水",
+      "epilogue": [
+        "杯子躺在桌上，还没滚下去。水沿着桌面滴在地上，打湿了你的鞋面和袜子。本子被你用水浇了个透，钢笔字全花了，最新的几页已经被你顺手撕掉。",
+        "你知道那上面是什么，S也知道。S还会知道本子遭了水——只知道水。",
+        "现在你彻底没了出去的原因。没有S，没有经费，没有电话。墙上那个方形圆角的钟还在对着你一个人走。你靠在布沙发上，听着窗外傍晚悉悉簌簌摩擦地面的声音，决定不再做梦。"
+      ]
+    },
+    "recursive_gatekeeper": {
+      "id": "recursive_gatekeeper",
+      "code": "归档 · 终局乙",
+      "title": "村长、雇主与他自己",
+      "subtitle": "WHO HIRED YOU / RECURSIVE GATE",
+      "stamp": "就 这 么 回 事 儿",
+      "epilogue": [
+        "阴天是一大片毫无特征的灰色。远方铁道口的黄黑斜纹挡杆“噔噔噔噔”落下来。看门人套着黑色面包服，瘫在村口那张满是暗红菱形图案的浅棕绒布沙发上，肚子像充了气的山坡。",
+        "S问他：“谁雇了你？”“村长？”“谁是村长？”“我。”——去年他还不是村长。看门人反问：“谁雇了你？”S答：“我。”看门人指着你：“那他呢？”S说：“他自己。”",
+        "“是这样吗？”“就这么回事儿。”没有人承认你们是正式职员，也没有人中止这次任务。你们站在水泥路尽头，把这场没有委托人的调查继续了下去。"
+      ]
+    },
+    "s_perspective_departure": {
+      "id": "s_perspective_departure",
+      "code": "归档 · 终局丙",
+      "title": "清晨的门锁与一毫米撕痕",
+      "subtitle": "S’S PERSPECTIVE / MORNING DEPARTURE",
+      "stamp": "S 已 进 村",
+      "epilogue": [
+        "天刚亮，L还在沙发上无声无息地睡着，像死了一样。你把那个笔记本扒拉过来，一毫米一毫米地从中间扯下写着真东西的那几页，折起来装进兜里。",
+        "你屏着气踮着脚拧开门锁。所有的动静都被放大了。L的肩膀跳了一下，含糊嚷了一句，又瘫回去。",
+        "你独自走向绿色的铁丝网——这一次没有钻那个满是干草的破洞，而是直接推开了那扇没上锁的活动门。L还在盯着他的地面和影子，而你已经走向了村里真正的人。"
+      ]
+    }
+  },
+  "interactables": [
+    {
+      "id": "rental_landlord",
+      "scene": "rental",
+      "zone": "rental",
+      "label": "囤积癖房东",
+      "sublabel": "对峙与欠租",
+      "x": 1.6,
+      "y": 0,
+      "z": -1.6,
+      "radius": 2.5,
+      "dialogueNodeId": "sc0_landlord_clash",
+      "conditionalDialogue": [
+        {
+          "requireFlag": "flag_evicted_from_rental",
+          "nodeId": "sc0_landlord_after"
+        }
+      ],
+      "kind": "person"
+    },
+    {
+      "id": "rental_hoard",
+      "scene": "rental",
+      "zone": "rental",
+      "label": "报纸山与压扁死猫",
+      "sublabel": "翻找旧物",
+      "x": -3.2,
+      "y": 0,
+      "z": -2.4,
+      "radius": 2.4,
+      "dialogueNodeId": "sc0_hoard_inspect",
+      "kind": "ground"
+    },
+    {
+      "id": "rental_phone",
+      "scene": "rental",
+      "zone": "rental",
+      "label": "胶木墙电话",
+      "sublabel": "第四局专线",
+      "x": -4.9,
+      "y": 0,
+      "z": 0.2,
+      "radius": 2.3,
+      "dialogueNodeId": "sc0_bureau_phone",
+      "kind": "object"
+    },
+    {
+      "id": "rental_s",
+      "scene": "rental",
+      "zone": "rental",
+      "label": "搭档 S",
+      "sublabel": "商量去处",
+      "x": -0.4,
+      "y": 0,
+      "z": 2.2,
+      "radius": 2.4,
+      "dialogueNodeId": "sc0_rental_s",
+      "kind": "person"
+    },
+    {
+      "id": "rental_exit_door",
+      "scene": "rental",
+      "zone": "rental",
+      "label": "楼道铁门",
+      "sublabel": "搬离出租屋",
+      "x": 4.6,
+      "y": 0,
+      "z": 3.1,
+      "radius": 2.4,
+      "dialogueNodeId": "sc0_exit_door",
+      "kind": "portal"
+    },
+    {
+      "id": "partner_s",
+      "scene": "district",
+      "zone": "street",
+      "label": "搭档 S",
+      "sublabel": "交谈",
+      "x": -13.6,
+      "y": 0,
+      "z": 25,
+      "radius": 2.5,
+      "dialogueNodeId": "sc1_talk_s",
+      "conditionalDialogue": [
+        {
+          "maxDay": 1,
+          "nodeId": "sc1_talk_s_day1"
+        }
+      ],
+      "kind": "person"
+    },
+    {
+      "id": "netbar_window",
+      "scene": "district",
+      "zone": "street",
+      "label": "公告板",
+      "sublabel": "KANCELÁŘ 04",
+      "x": -8.5,
+      "y": 0,
+      "z": 8.6,
+      "radius": 2.6,
+      "dialogueNodeId": "sc1_netbar_wall",
+      "kind": "object"
+    },
+    {
+      "id": "bus_stop_pole",
+      "scene": "district",
+      "zone": "street",
+      "label": "站牌铁杆",
+      "sublabel": "停靠点",
+      "x": -16.5,
+      "y": 0,
+      "z": 21,
+      "radius": 2.5,
+      "dialogueNodeId": "sc1_bus_stop",
+      "kind": "object"
+    },
+    {
+      "id": "loose_bricks_spot",
+      "scene": "district",
+      "zone": "street",
+      "label": "松动地砖",
+      "sublabel": "裂纹与卵石",
+      "x": -6.5,
+      "y": 0,
+      "z": 24.5,
+      "radius": 2.4,
+      "dialogueNodeId": "sc1_loose_bricks",
+      "kind": "ground"
+    },
+    {
+      "id": "passerby_survey",
+      "scene": "district",
+      "zone": "street",
+      "label": "街面行人",
+      "sublabel": "盘问",
+      "x": 4.5,
+      "y": 0,
+      "z": 22,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_passersby",
+      "kind": "person"
+    },
+    {
+      "id": "street_stalls",
+      "scene": "district",
+      "zone": "street",
+      "label": "沿街棚摊",
+      "sublabel": "旧三轮与货箱",
+      "x": 15.5,
+      "y": 0,
+      "z": 18,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_street_stalls",
+      "kind": "object"
+    },
+    {
+      "id": "bridge_underpass_camp",
+      "scene": "district",
+      "zone": "underpass",
+      "label": "桥底铺位",
+      "sublabel": "硬地与纸箱",
+      "x": -31.5,
+      "y": 0,
+      "z": 1.5,
+      "radius": 3,
+      "dialogueNodeId": "sc1_landlord_memory",
+      "conditionalDialogue": [
+        {
+          "maxDay": 1,
+          "nodeId": "sc1_underpass_day1"
+        }
+      ],
+      "kind": "object"
+    },
+    {
+      "id": "superior_house_exterior",
+      "scene": "district",
+      "zone": "underpass",
+      "label": "304 铁门",
+      "sublabel": "空置公寓",
+      "x": -34,
+      "y": 0,
+      "z": -20.5,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_house_front_door",
+      "kind": "portal"
+    },
+    {
+      "id": "scrubland_signal_box",
+      "scene": "district",
+      "zone": "railway",
+      "label": "锈蚀接线盒",
+      "sublabel": "SEKTOR IV",
+      "x": 8.2,
+      "y": 0,
+      "z": -7.8,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_signal_box_bureau",
+      "kind": "object"
+    },
+    {
+      "id": "fence_hole",
+      "scene": "district",
+      "zone": "railway",
+      "label": "铁网破口",
+      "sublabel": "水泥干渠",
+      "x": -2,
+      "y": 0,
+      "z": -11.2,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_fence_hole",
+      "kind": "portal"
+    },
+    {
+      "id": "fence_gate",
+      "scene": "district",
+      "zone": "railway",
+      "label": "铁丝活动门",
+      "sublabel": "未上锁",
+      "x": 15.5,
+      "y": 0,
+      "z": -11.2,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_fence_gate",
+      "kind": "portal"
+    },
+    {
+      "id": "railway_crossing_bar",
+      "scene": "district",
+      "zone": "railway",
+      "label": "铁道挡杆",
+      "sublabel": "梯形路基",
+      "x": -17,
+      "y": 0,
+      "z": -13.5,
+      "radius": 2.8,
+      "dialogueNodeId": "sc1_railway_crossing",
+      "kind": "object"
+    },
+    {
+      "id": "gatekeeper_post",
+      "scene": "district",
+      "zone": "village",
+      "label": "哨岗看门人",
+      "sublabel": "北界岗亭",
+      "x": 17.5,
+      "y": 0,
+      "z": -35.5,
+      "radius": 3,
+      "dialogueNodeId": "sc2_gatekeeper_entry",
+      "conditionalDialogue": [
+        {
+          "requireFlag": "flag_ready_final_gate",
+          "nodeId": "sc2_final_recursive"
+        },
+        {
+          "minDay": 3,
+          "nodeId": "sc2_gatekeeper_day3"
+        },
+        {
+          "requireFlag": "flag_asked_gatekeeper_restaurant",
+          "nodeId": "sc2_gatekeeper_revisit"
+        }
+      ],
+      "kind": "person"
+    },
+    {
+      "id": "s_peering_wall",
+      "scene": "district",
+      "zone": "village",
+      "label": "路沿的 S",
+      "sublabel": "下陷院落",
+      "x": 31,
+      "y": 0,
+      "z": -43,
+      "radius": 3,
+      "dialogueNodeId": "sc2_s_peering",
+      "kind": "person"
+    },
+    {
+      "id": "alley_buildings",
+      "scene": "district",
+      "zone": "village",
+      "label": "碎绿玻璃窗",
+      "sublabel": "灰墙厂房",
+      "x": 24,
+      "y": 0,
+      "z": -52.5,
+      "radius": 2.8,
+      "dialogueNodeId": "sc2_gray_buildings",
+      "kind": "object"
+    },
+    {
+      "id": "back_narrow_path",
+      "scene": "district",
+      "zone": "village",
+      "label": "绕行窄道",
+      "sublabel": "塑料瓶与干沟",
+      "x": 6.5,
+      "y": 0,
+      "z": -45.5,
+      "radius": 2.8,
+      "dialogueNodeId": "sc2_back_path",
+      "kind": "ground"
+    },
+    {
+      "id": "house_wall_clock",
+      "scene": "house",
+      "zone": "house",
+      "label": "挂钟与电风扇",
+      "sublabel": "墙角",
+      "x": -4.2,
+      "y": 0,
+      "z": -4.4,
+      "radius": 2.4,
+      "dialogueNodeId": "sc3_clock_and_fan",
+      "kind": "object"
+    },
+    {
+      "id": "house_landline_phone",
+      "scene": "house",
+      "zone": "house",
+      "label": "断线座机",
+      "sublabel": "第四局内线",
+      "x": -1.4,
+      "y": 0,
+      "z": -4.2,
+      "radius": 2.4,
+      "dialogueNodeId": "sc3_house_phone",
+      "kind": "object"
+    },
+    {
+      "id": "house_sofa",
+      "scene": "house",
+      "zone": "house",
+      "label": "旧沙发",
+      "sublabel": "坐下",
+      "x": -0.2,
+      "y": 0,
+      "z": 0.4,
+      "radius": 2.5,
+      "dialogueNodeId": "sc3_sofa_standoff",
+      "kind": "object"
+    },
+    {
+      "id": "house_notebook_table",
+      "scene": "house",
+      "zone": "house",
+      "label": "黑皮笔记本",
+      "sublabel": "翻阅",
+      "x": 3.4,
+      "y": 0,
+      "z": 1.4,
+      "radius": 2.4,
+      "dialogueNodeId": "sc3_notebook_water",
+      "kind": "object"
+    },
+    {
+      "id": "house_window_frame",
+      "scene": "house",
+      "zone": "house",
+      "label": "墙上画框",
+      "sublabel": "细听窗外",
+      "x": 4,
+      "y": 0,
+      "z": -3.5,
+      "radius": 2.5,
+      "dialogueNodeId": "sc3_window_paranoia",
+      "kind": "portal"
+    },
+    {
+      "id": "house_door",
+      "scene": "house",
+      "zone": "house",
+      "label": "铁门",
+      "sublabel": "离开公寓",
+      "x": -6.4,
+      "y": 0,
+      "z": 3.6,
+      "radius": 2.5,
+      "dialogueNodeId": "sc3_door_exit",
+      "kind": "portal"
+    }
+  ],
+  "dialogue_nodes": {
+    "sc0_landlord_clash": {
+      "id": "sc0_landlord_clash",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "囤积癖房东裹着发亮的旧棉背心，堵在泛黄报纸堆与塑料瓶塔之间。他右手紧紧攥着一串生锈的铁钥匙，脚边滚着两捆拆封的干挂面。"
+        },
+        {
+          "speaker": "房东",
+          "speakerKind": "npc",
+          "text": "“你们两个又动我1989年的旧报纸了！还有——门廊上那捆挂面少了半把，是不是你们半夜煮了？拖欠了三个星期的房租不说，连我的东西都要碰！”"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "昨天你们从他蚊帐后面的垃圾山里翻出了一只压成薄片的干硬死猫，毛毡下粘着扁平的蟑螂壳。自打那以后，他看你们的眼神就像看查封财产的法警。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "landlord_blame_bureau",
+          "label": "“我们的第四局外勤经费还在审批。只要预算委签字，房租立刻结清。”",
+          "onceFlag": "flag_landlord_argued_budget",
+          "nextNodeId": "sc0_landlord_clash_budget",
+          "adjustDetachment": 1,
+          "grantXp": 15
+        },
+        {
+          "id": "landlord_dead_cat_check",
+          "label": "【影子学 · 白色检定】冷静反将他一军：“你堆在蚊帐后面那只压扁的死猫，要不要我们替你报给卫生巡查科？”",
+          "forbidFlag": "flag_evicted_from_rental",
+          "check": {
+            "id": "chk_landlord_confront",
+            "skill": "shadowcraft",
+            "difficulty": 9,
+            "kind": "white",
+            "successNodeId": "sc0_landlord_evict_calm",
+            "failNodeId": "sc0_landlord_evict_messy",
+            "modifiers": [
+              {
+                "clue": "eviction_ledger",
+                "bonus": 2,
+                "label": "亲眼见过压扁死猫 (+2)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "landlord_leave_quiet",
+          "label": "懒得跟他争辨挂面的事，直接答应今天傍晚搬走。",
+          "nextNodeId": "sc0_landlord_evict_calm",
+          "setFlags": [
+            "flag_evicted_from_rental"
+          ]
+        }
+      ]
+    },
+    "sc0_landlord_clash_budget": {
+      "id": "sc0_landlord_clash_budget",
+      "entries": [
+        {
+          "speaker": "房东",
+          "speakerKind": "npc",
+          "text": "他冷笑一声，晃得手里的铁钥匙哗啦作响：“什么第四局？共和国破产那年，大楼里的档案柜都论斤卖给废品站了！少拿盖着红戳的废纸糊弄我——今天傍晚之前滚蛋，不然我换锁！”"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "他说得未必全错。墙上那部胶木电话，打去第四局已经连续三天没人接听正经指令了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "landlord_budget_accept",
+          "label": "“行，我们收拾东西搬去高架桥底。把欠条和收据撕掉吧。”",
+          "nextNodeId": "sc0_landlord_evict_calm",
+          "setFlags": [
+            "flag_evicted_from_rental"
+          ]
+        }
+      ]
+    },
+    "sc0_landlord_evict_calm": {
+      "id": "sc0_landlord_evict_calm",
+      "onEnterFlags": [
+        "flag_evicted_from_rental"
+      ],
+      "onEnterClue": "eviction_ledger",
+      "onEnterItem": "landlord_rent_receipt",
+      "onEnterXp": 25,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "房东被你提到那只死猫时喉结猛地一缩，退后半步护住身后的旧报纸山。他颤抖着从口袋里扯出半张撕烂的收据拍在桌上：“赶紧收拾！你们俩的铺盖，连同那个爱写本子的瘦子，天黑前全给我清出楼道！”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S已经默默把帆布包扎好了。他压低声音说：“西边高架桥底下有混凝土桥墩遮风，今晚我们先去桥洞铺纸板凑合一夜——出门前，要不要再给墙上那部电话拨一次第四局？”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "landlord_evict_close",
+          "label": "收起半张旧收据。先去看看胶木墙电话，或直接从楼道铁门离开。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_landlord_evict_messy": {
+      "id": "sc0_landlord_evict_messy",
+      "onEnterFlags": [
+        "flag_evicted_from_rental"
+      ],
+      "onEnterClue": "eviction_ledger",
+      "onEnterItem": "landlord_rent_receipt",
+      "onEnterXp": 20,
+      "entries": [
+        {
+          "speaker": "房东",
+          "speakerKind": "npc",
+          "text": "“卫生巡查科？！”他一把撞翻脚边一摞旧杂志，灰尘像黄烟般炸开，“那只猫是自己钻进去的！你们两个吃白食的探子马上滚出我的屋子！”"
+        },
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "慌乱中S的裤腿勾走了地上的一只旧袜子，拖在地板上像条灰色尾巴。你们彻底和房东闹掰了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "landlord_messy_close",
+          "label": "不去捡那只袜子了。打完最后通电话就搬去高架桥洞。",
+          "adjustSuspicion": 1,
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_landlord_after": {
+      "id": "sc0_landlord_after",
+      "entries": [
+        {
+          "speaker": "房东",
+          "speakerKind": "npc",
+          "text": "房东双手交叉抱在报纸山前，像一座固守垃圾堆的雕像：“门在那边。别再碰我的塑料瓶，也别留下一丁点你们那个破机构的废纸。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "landlord_after_close",
+          "label": "不再搭理他，转向楼道铁门。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_hoard_inspect": {
+      "id": "sc0_hoard_inspect",
+      "onEnterClue": "eviction_ledger",
+      "onEnterThought": "hoard_safety",
+      "onEnterXp": 15,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "旧报纸按年份垒得快顶到天花板，成捆受潮的干挂面垂在架子边，几十只没盖子的空塑料瓶排成方阵。蚊帐最底下的阴影里，压着那只早已干瘪成一张硬纸板似的扁猫。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "是被压死的，还是死了之后被压扁的，没有太大区别。区别改变不了尸体的形状。倒是报纸夹缝里塞着一张褪色的《第四局外勤调令》复写联。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hoard_take_cipher",
+          "label": "把压在报纸底下的《第四局外勤联络卡》抽出来塞进大衣内袋。",
+          "forbidFlag": "flag_took_bureau_card",
+          "setFlags": [
+            "flag_took_bureau_card"
+          ],
+          "addItem": "bureau_cipher_card",
+          "grantXp": 15,
+          "nextNodeId": "sc0_hoard_card_taken"
+        },
+        {
+          "id": "hoard_close",
+          "label": "别引起纸堆雪崩，轻轻退回一步。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_hoard_card_taken": {
+      "id": "sc0_hoard_card_taken",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "纸片边缘发黄，上面只印着一串分机号“404-09”、模糊的共和国双环旧印章，以及手写的一句：“若无回电，按原路线向北越过铁路。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hoard_card_close",
+          "label": "折好联络卡，去墙边那部胶木电话试试分机号。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_bureau_phone": {
+      "id": "sc0_bureau_phone",
+      "onEnterClue": "bureau_frequency",
+      "onEnterThought": "bureau_ghost",
+      "onEnterXp": 20,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你摘下墙上裂了一道细纹的黑色胶木听筒。冰冷的电流底噪立刻涌进耳道——拨完第四局分机号，漫长的忙音之后，线路竟奇迹般地“咔哒”接通了。"
+        },
+        {
+          "speaker": "第四局 · 内线电台",
+          "speakerKind": "bureau",
+          "text": "听筒那头先是一段长达五秒的空洞回声，接着传来女上司熟悉的手指敲击木桌的哒哒声：“……还在14室？房东把你们赶出来了？”"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "背景音里完全听不见打字机或同事走动的声音——好像整栋第四局办公楼里只剩下她一个人坐在空桌前。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "phone_ask_funds",
+          "label": "“局里什么时候批复差旅费？我们今晚就得睡在立交桥洞底下了。”",
+          "onceFlag": "flag_phone_asked_funds",
+          "nextNodeId": "sc0_bureau_phone_funds",
+          "grantXp": 15
+        },
+        {
+          "id": "phone_ask_mission",
+          "label": "“能不能把北边那个村子的真正目标告诉我？去年到底是谁在里面出事了？”",
+          "onceFlag": "flag_phone_asked_mission",
+          "nextNodeId": "sc0_bureau_phone_memory",
+          "grantXp": 15
+        },
+        {
+          "id": "phone_hangup",
+          "label": "听着空洞的电流声，轻轻把胶木听筒挂回墙座。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_bureau_phone_funds": {
+      "id": "sc0_bureau_phone_funds",
+      "entries": [
+        {
+          "speaker": "第四局 · 内线电台",
+          "speakerKind": "bureau",
+          "text": "一声轻不可闻的叹气穿过滋滋电流：“财政部上周刚刚改组。高架桥洞离街区很近，先撑过今晚。明天白天把外围和荒草滩那段路摸清——我名下有套空置的304公寓就在桥洞北边，过两天把钥匙位置留给你们。”"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "一如既往：没有预算，没有配枪，没有正式公函。只有一句“不论结果如何，先去试试”。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "phone_funds_to_mission",
+          "label": "趁着还没挂断，追问北界村子的真正调查对象。",
+          "forbidFlag": "flag_phone_asked_mission",
+          "onceFlag": "flag_phone_asked_mission",
+          "nextNodeId": "sc0_bureau_phone_memory"
+        },
+        {
+          "id": "phone_funds_close",
+          "label": "对着已经变成忙音的听筒点点头，挂断电话。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_bureau_phone_memory": {
+      "id": "sc0_bureau_phone_memory",
+      "onEnterFlags": [
+        "flag_bureau_lore_heard"
+      ],
+      "entries": [
+        {
+          "speaker": "第四局 · 内线电台",
+          "speakerKind": "bureau",
+          "text": "手指敲桌的声音骤然停住。“L，不要在民用线路里提去年的编号。你和S只需要维持外勤的陌生感，穿过铁道后的荒草滩，确认北界哨岗里究竟是谁在收账。”"
+        },
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "一道刺耳的继电器切断声响起。在你耳边短暂浮现出几年前在第四局地下档案室宣誓入职的画面——昏黄的灯泡、成排印着“OBVOD IV”的铁皮柜，以及如今早已发不出薪水的空荡走廊。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "phone_mem_close",
+          "label": "挂上听筒。电话费本来也不可能报销。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_rental_s": {
+      "id": "sc0_rental_s",
+      "entries": [
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S背靠着剥落的墙皮，帆布背包里塞着两本黑皮笔记本：“房东刚才已经把走廊的电闸拉了。我们只要跟他摊牌，就可以直接拎包下楼去西边的高架桥洞。”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“对了，搬走之前最好先去听一听墙上那部胶木电话——我刚才听见它响了半声就断了，像是局里打来的。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rental_s_close",
+          "label": "“我知道了。马上收拾走人。”",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc0_exit_door": {
+      "id": "sc0_exit_door",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "窄小的楼道铁门外飘进傍晚湿冷的柴油味。推开这扇门，你们就正式告别囤积癖房东的垃圾山，搬进第四辖区外围大道与西边的高架桥洞了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rental_exit_go_district",
+          "label": "拎起行囊离开14室，前往外围大道与西边高架桥洞安顿。",
+          "setFlags": [
+            "flag_evicted_from_rental",
+            "flag_left_rental"
+          ],
+          "setTimeOfDay": "18:10",
+          "transitionScene": "district",
+          "teleportTo": {
+            "x": -12,
+            "z": 24
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "rental_exit_stay",
+          "label": "再留在屋里确认一下房东、旧报纸堆或墙上的电话。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_talk_s_day1": {
+      "id": "sc1_talk_s_day1",
+      "entries": [
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S抱着胳膊，裤脚还沾着出租屋里的报纸灰：“天快彻底黑了。我们得先往西走，去高架桥洞下面铺好纸板睡一觉——明天白天再按局里的意思沿街勘察、穿过荒草滩去北界。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk_s_d1_underpass",
+          "label": "“走，直接去西边的高架桥洞安顿今晚。”",
+          "teleportTo": {
+            "x": -30.5,
+            "z": 4.5
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "talk_s_d1_close",
+          "label": "“先在街面上转两圈再回桥洞。”",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_underpass_day1": {
+      "id": "sc1_underpass_day1",
+      "onEnterClue": "landlord_dead_cat",
+      "onEnterItem": "loose_cigarettes",
+      "onEnterFlags": [
+        "flag_landlord_recalled"
+      ],
+      "onEnterXp": 25,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "高架桥底巨大的混凝土桥墩挡住了晚风。你和S把捡来的瓦楞纸箱摊平在水泥硬地上，听着头顶桥面偶尔驶过的货车隆隆声。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“比房东那座藏着扁猫的垃圾山透亮多了。今晚就睡这儿吧——明天一早我们就得动身去街区和北边的荒草滩。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "underpass_sleep_day2",
+          "label": "【推进至第二天 · 09:30】在桥洞硬地上合眼过夜，等天亮活动骨头开始正式外勤。",
+          "maxDay": 1,
+          "advanceToDay": 2,
+          "setTimeOfDay": "09:30",
+          "setFlags": [
+            "flag_slept_underpass_day1",
+            "flag_house_unlocked"
+          ],
+          "nextNodeId": "sc1_underpass_day2_morning",
+          "grantXp": 25
+        },
+        {
+          "id": "underpass_d1_stay",
+          "label": "先不睡，趁着暮色去外围街区逛逛。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_underpass_day2_morning": {
+      "id": "sc1_underpass_day2_morning",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "第二天清晨九点半。你们花两三分钟揉搓着硌僵的肩胛骨与脖子，从硬纸板上坐起身。口袋里传呼机留着一条第四局女上司的短讯：桥洞北侧那套空置的304公寓钥匙压在脚垫下面，但白天务必先穿过荒草滩和铁丝网，去北界村口踩点。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "从街区往北去村子的路一点也不好走——整片足有几十米宽的荒草滩长满了齐腰的野芦苇、带刺灌木和泥洼，必须硬着头皮拨草趟过去。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "underpass_d2_go",
+          "label": "拍掉大衣上的水泥灰，开始第二天的巡查与北行。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_signal_box_bureau": {
+      "id": "sc1_signal_box_bureau",
+      "onEnterClue": "scrubland_cipher",
+      "onEnterThought": "bureau_ghost",
+      "onEnterXp": 25,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你们费力拨开没过膝盖的干芦苇与带刺荆棘，裤腿全被草芒和泥点挂满。在一处半塌的土埂旁，斜插着一只早已生锈的墨绿色金属接线盒，盒盖上斑驳地印着“OBVOD IV / 第四局野外中继站”。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "里面的铜线早就被人剪断抽空了，只剩一张发霉的执勤签到表，最后一行签名停在两年前的深秋——你们根本不是第一批被扔进这片荒草滩的倒霉蛋。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S气喘吁吁地扒开挡在眼镜前的枯苇杆：“怪不得走得这么费劲……这片荒地以前就是第四局用来隔开市区和北界村的缓冲带。前面就是干涸的水泥沟渠和绿色铁丝网了。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "signal_box_listen",
+          "label": "【狭缝疑心 · 白色检定】撬开锈盒底层夹层，看看前任外勤留下了什么。",
+          "forbidFlag": "flag_opened_signal_box",
+          "check": {
+            "id": "chk_signal_box",
+            "skill": "paranoia",
+            "difficulty": 9,
+            "kind": "white",
+            "successNodeId": "sc1_signal_box_ok",
+            "failNodeId": "sc1_signal_box_fail"
+          }
+        },
+        {
+          "id": "signal_box_close",
+          "label": "合上锈铁盖，继续拨开灌木往铁丝网和铁路路基推进。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_signal_box_ok": {
+      "id": "sc1_signal_box_ok",
+      "onEnterFlags": [
+        "flag_opened_signal_box"
+      ],
+      "onEnterXp": 20,
+      "entries": [
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "夹层里贴着一张被雨水泡皱的铅笔便签：“别信村口胖子推荐的任何饭馆。铁丝网东头那扇活动门从来没上锁，真正锁住的只有上面那张预算表。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "signal_box_ok_close",
+          "label": "把便签记住，深一脚浅一脚继续向北趟过草丛。",
+          "setFlags": [
+            "flag_warned_diner"
+          ],
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_signal_box_fail": {
+      "id": "sc1_signal_box_fail",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "锈死的铁扣纹丝不动，反而震落了一把干草籽和死虫壳。手指被锈边划出一道白印。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "signal_box_fail_close",
+          "label": "甩甩手，继续向北穿过荒草滩。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gatekeeper_revisit": {
+      "id": "sc2_gatekeeper_revisit",
+      "entries": [
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "胖看门人依旧把帆布马扎压得快贴到水泥地面。见你又凑过来，他斜眼扫了扫你裤脚上的草芒：“怎么，左拐第三家饭馆还没找着？还是说你们俩压根不是冲着吃饭来的？”"
+        },
+        {
+          "speaker": "影子学",
+          "speakerKind": "skill",
+          "skillId": "shadowcraft",
+          "text": "你刚才已经问过饭馆的事了，再装作迷路找吃的只会立刻露馅。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_revisit_s",
+          "label": "“吃不吃晚点再说。我搭档往东边路沿走了，我去叫他。”",
+          "closeDialogue": true
+        },
+        {
+          "id": "gk_revisit_geology",
+          "label": "“顺便看看这里的地基和水泥坡度，老村路修得真够高的。”",
+          "onceFlag": "flag_gk_revisit_slope",
+          "nextNodeId": "sc2_gatekeeper_slope_reply",
+          "grantXp": 10
+        }
+      ]
+    },
+    "sc2_gatekeeper_slope_reply": {
+      "id": "sc2_gatekeeper_slope_reply",
+      "entries": [
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“哼，以前修排水渠垫起来的。别趴在人家院墙上头乱看，下面养狗的不少。”他把视线移向东边高起的路沿。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_slope_close",
+          "label": "点点头，沿着水泥路往东去看看 S。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gatekeeper_day3": {
+      "id": "sc2_gatekeeper_day3",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "第三天的村口阴冷沉闷。看门人套着厚外衣坐在马扎上，一眼就认出了你们两张昨天晃悠过一整下午的生面孔。"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“又是你们俩？昨天说要找饭馆、后来又说是地质队初勘——今天怎么还是空着手来？锤子和卷尺买到了没有？”"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "昨天问过的饭馆早就暴露了，今天连假装初来乍到的余地都没了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_d3_bluff",
+          "label": "“器材车堵在铁道口外面了，我们先进来复核昨天的读数。”",
+          "onceFlag": "flag_gk_d3_excuse",
+          "nextNodeId": "sc2_gatekeeper_d3_reply",
+          "adjustDetachment": 1,
+          "grantXp": 15
+        },
+        {
+          "id": "gk_d3_ask_s",
+          "label": "“今早有没有看见戴眼镜的瘦子独自进村？”",
+          "onceFlag": "flag_gk_d3_asked_s",
+          "nextNodeId": "sc2_gatekeeper_d3_s"
+        },
+        {
+          "id": "gk_d3_close",
+          "label": "不再废话，侧身绕过他走进村巷。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gatekeeper_d3_reply": {
+      "id": "sc2_gatekeeper_d3_reply",
+      "entries": [
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "他哼了一声，慢悠悠往地上吐了口瓜子皮：“行吧，反正这村子也没什么值钱玩意儿值得你们天天盯。天黑前自觉出去。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_d3_reply_close",
+          "label": "“明白。”转身走开。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gatekeeper_d3_s": {
+      "id": "sc2_gatekeeper_d3_s",
+      "entries": [
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“那个拿黑本子的？大清早就朝我笑了一下，直接拐进左巷里去了。倒是比你这个成天低头看砖头的爽快。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_d3_s_close",
+          "label": "皱紧眉头离开哨岗。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_house_phone": {
+      "id": "sc3_house_phone",
+      "onEnterClue": "superior_desk_taps",
+      "onEnterThought": "bureau_ghost",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "北墙边的小木桌上摆着一部灰尘厚重的旧式拨盘座机。你拎起冰冷的话筒贴在耳畔——没有拨号音，只有细碎得像砂纸擦过墙面的静电噪音。"
+        },
+        {
+          "speaker": "第四局 · 内线电台",
+          "speakerKind": "bureau",
+          "text": "记忆里的声音重叠了进来：“……L，汇报完毕后不必返回总部。旧办公楼本月起停止供暖，你们的临时津贴将在下一财政年度统一核算。”紧接着，是三下轻而慢的手指敲桌声。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "你低头顺着黑色电话线看去——插头根本没有插进墙上的插座，就那么像一条老死僵硬的蛇蜷缩在地板灰尘里。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "house_phone_close",
+          "label": "把话筒放回叉簧。这里早就没人需要你请示了。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "intro_periphery": {
+      "id": "intro_periphery",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "我们两个每天在这一片地方漫游，脚踩在人行地砖上却不深入，努力维持着这种陌生感，好让别人把我们当成什么巡查人员。"
+        },
+        {
+          "speaker": "影子学",
+          "speakerKind": "skill",
+          "skillId": "shadowcraft",
+          "text": "两臂紧抱，两腿一前一后地叉开，仿佛在考虑什么复杂的情况——通常不是我们两个的生存状况。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "整片街区从这排深红人行道一直延伸到西边的高架桥洞、北边杂草丛生的荒地、梯形铁路和铁丝网，穿过去就是那个村子。往哪走都行，反正我们是自费的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "intro_close",
+          "label": "先在这片街区漫游，顺便照看紧跟在脚后跟的S。",
+          "closeDialogue": true
+        },
+        {
+          "id": "intro_go_bus",
+          "label": "靠到公交站牌铁杆前，给S开出今天的药方。",
+          "nextNodeId": "sc1_bus_stop"
+        }
+      ]
+    },
+    "sc1_bus_stop": {
+      "id": "sc1_bus_stop",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你靠在公交站牌的铁杆前面。一开始S还会学习你这种姿态，时不时故作认真地做下笔记，可没过多久，他就摆脱了不自在的感觉，找出了自己装腔作势的方式。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "（他紧紧跟在你屁股后面，站在更为广阔的基础面上，鼻孔的呼吸声很重，手里已经攥着那个黑色的小本子，正看着你的影子。）"
+        },
+        {
+          "speaker": "影子学",
+          "speakerKind": "skill",
+          "skillId": "shadowcraft",
+          "text": "把食指抵在眼皮底下左右移动。给他一句今天对这里开出的药方，字与字之间要故意停顿，像握着钢笔坐在没什么大病的病人对面。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bus_aphorism_check",
+          "label": "【影子学 · 白色检定】一字一顿地抛出关于“影子”的诊断。",
+          "forbidFlag": "flag_shadow_said",
+          "check": {
+            "id": "chk_shadow_aphorism",
+            "skill": "shadowcraft",
+            "difficulty": 9,
+            "kind": "white",
+            "successNodeId": "sc1_bus_stop_success",
+            "failNodeId": "sc1_bus_stop_fail",
+            "modifiers": [
+              {
+                "clue": "loose_red_bricks",
+                "bonus": 2,
+                "label": "刚盯过地砖 (+2)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bus_ground_addendum",
+          "label": "直接跟他强调地面比影子更关键：“地面承载了所有的影子。”",
+          "requireFlag": "flag_shadow_said",
+          "forbidFlag": "flag_ground_theory",
+          "nextNodeId": "sc1_bus_stop_ground",
+          "addClue": "shadow_prescription",
+          "unlockThought": "ground_as_foundation"
+        },
+        {
+          "id": "bus_leave",
+          "label": "不多嘴了。人很少回看自己的影子，让他看个够吧。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_bus_stop_success": {
+      "id": "sc1_bus_stop_success",
+      "onEnterFlags": [
+        "flag_shadow_said"
+      ],
+      "onEnterClue": "shadow_prescription",
+      "onEnterThought": "shadow_loyalty",
+      "entries": [
+        {
+          "speaker": "L",
+          "speakerKind": "L",
+          "text": "“虽然影子并不是人，”你故意停顿，“但有时候，”再次停顿，“光是通过影子就能判断出那是怎样的一个人。毕竟，”最后的停顿，“影子对人很忠诚。”"
+        },
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "S被你一字一顿的感言唬住了，默默掏出笔记本记下了你的诊断，这就算是今天对这里开出的药方了。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "你很想补充一句：但人对影子就不一定是这样了。不过你忍住了——S正站在你背后，你走在前面，看不到他的影子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bus_succ_ground",
+          "label": "趁着还没隔太久，顺势补上关于“地面”的那一段。",
+          "nextNodeId": "sc1_bus_stop_ground",
+          "unlockThought": "ground_as_foundation"
+        },
+        {
+          "id": "bus_succ_close",
+          "label": "收起食指，继续漫游。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_bus_stop_fail": {
+      "id": "sc1_bus_stop_fail",
+      "entries": [
+        {
+          "speaker": "L",
+          "speakerKind": "L",
+          "text": "“虽然影子并不是人……呃，我的意思是，影子对人很忠诚。”停顿卡在了不合适的地方，听起来倒像是一句没头没尾的闲话。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "他眨了眨略微水肿的下眼皮，圆珠笔悬在纸面上空没落下去，两片嘴像刹车片似的一开一合，仿佛在暗示目前的调查还不太够。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "无所谓。先去看看地砖，找回点权威的笃定再来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bus_fail_close",
+          "label": "假装没看见他欲言又止的表情，转身看地。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_bus_stop_ground": {
+      "id": "sc1_bus_stop_ground",
+      "onEnterFlags": [
+        "flag_ground_theory"
+      ],
+      "entries": [
+        {
+          "speaker": "L",
+          "speakerKind": "L",
+          "text": "“地面是一个地方真正的基础，从中可以捕捉一种比影子所能体现的适用性更广的特征，它承载了所有的影子。”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S郑重地点了点头，把笔戳在下巴底下总结思考，沙沙地写进纸页。你并不确定他究竟信了多少。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bus_ground_close",
+          "label": "点头，不再看他。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_loose_bricks": {
+      "id": "sc1_loose_bricks",
+      "onEnterClue": "loose_red_bricks",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你突然站住不动。S果然踩到了你的后脚跟上，然后不知所措地跟你一起站住。几片松动的深红地砖被一道斜线大裂纹贯穿，破损的缝里长了三种不同的杂草。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "阴影移开后，柏油补丁旁显出一个长久没被人刨过的小坑洞。不远处立着两块裹在泥浆下面、维持着椭圆形态的卵石，是在水泥未干时被踩进去的。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "你总觉得S在后面舔着嘴唇——一种轻微的黏着声。难道他不满意你发现的细节？有什么被你忽略的新发现卡在他嗓子里？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bricks_kick_check",
+          "label": "【地面学 · 白色检定】用脚跟去踢那两块裹了水泥的卵石，试着把它们踢出路面。",
+          "forbidFlag": "flag_pebbles_studied",
+          "check": {
+            "id": "chk_kick_pebbles",
+            "skill": "groundology",
+            "difficulty": 10,
+            "kind": "white",
+            "successNodeId": "sc1_bricks_kick_ok",
+            "failNodeId": "sc1_bricks_kick_stuck"
+          }
+        },
+        {
+          "id": "bricks_lookup",
+          "label": "盯够几十秒，猛然抬头看天、再看看路过的行人。",
+          "onceFlag": "flag_bricks_looked_up",
+          "nextNodeId": "sc1_bricks_noon",
+          "unlockThought": "ground_as_foundation"
+        },
+        {
+          "id": "bricks_leave",
+          "label": "用鞋底蹭一下那个小坑洞，起身离开。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_bricks_kick_ok": {
+      "id": "sc1_bricks_kick_ok",
+      "onEnterFlags": [
+        "flag_pebbles_studied"
+      ],
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你用鞋跟反复抵住那两片卵石的边缘发力。它们依然纹丝不动——完全卡在了路里面，像某种缺陷那样。但鞋底传来的硬度让你确认了水泥的年份：和去年进村那条路一样干脆。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "按 [Tab] 切换“凝视模式”时，地砖与墙面背后那些画上去的线条会暴露得更清楚。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bricks_ok_close",
+          "label": "收脚。一切都还没有被放大到如此无聊的程度过。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_bricks_kick_stuck": {
+      "id": "sc1_bricks_kick_stuck",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "鞋跟打滑了一下，发出干涩的擦地声。两块卵石完全卡死在水泥里，丝毫不动。身后的S呼吸声顿了半拍。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "蹲下来用指甲抠会显得太难看。还是站着吧。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bricks_stuck_close",
+          "label": "把手插回兜里，装作刚才只是在试探地基。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_bricks_noon": {
+      "id": "sc1_bricks_noon",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "突然间就到了正午，太阳在很高的头顶以极其短暂的印象投射下来。一两个行人从身边迎面走过，眼神、动作都变得短促，衣服的颜色强烈地生动起来。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "太阳让我们无所遁形。可事实上是你搞错了——没人像你那样疑神疑鬼，每个人在路过时都很理解我们，既不大惊小怪，也不会嘀咕哪怕一个字。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bricks_noon_close",
+          "label": "重新低下头，只看局部，不看整体。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_street_stalls": {
+      "id": "sc1_street_stalls",
+      "onEnterClue": "street_stalls_slope",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "沿着上坡走到街道东侧，两边是招牌发白的网吧和饭店，卖菜和衣服的摊位塞在路和人行道之间，柏油路被三轮和摩托占去了一大半。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "再往北拐出去，就是绿色铁丝网的外围和架在高处的梯形铁轨了。树枝上的叶子又焦又卷，云层浓厚得接近下雨前的黑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "stalls_close",
+          "label": "加快脚步，往北边的铁丝网和沟渠走。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_passersby": {
+      "id": "sc1_passersby",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "为了防止S问个不停，你决定拦下几个路人给他做问卷调查。你们事先以可以互递眼色的夹角站好，S掏出小本子，把笔尖在纸上戳两下，抵在空白处预备着。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "人行道上晃过几个格外分明的本地人：一个黄脸带红斑、干咳吐痰的佝偻高个男人；一个与拐杖比谁更笔直的高瘦老太太；还有一个背着学生书包、剪着极端短发、毫无征兆突然唱起歌的老太太。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "survey_cough_man",
+          "label": "拦下那个干咳吐痰的佝偻男人，问他附近路面是不是每天都在下陷。",
+          "onceFlag": "flag_survey_cough_done",
+          "nextNodeId": "sc1_survey_man_reply",
+          "addClue": "absurd_survey",
+          "setFlags": [
+            "flag_did_survey",
+            "flag_survey_done"
+          ]
+        },
+        {
+          "id": "survey_singing_lady",
+          "label": "【影子学 · 白色检定】以官员般严肃的态度截住那个背书包唱歌的短发老太太。",
+          "forbidFlag": "flag_warned_diner",
+          "check": {
+            "id": "chk_survey_lady",
+            "skill": "shadowcraft",
+            "difficulty": 9,
+            "kind": "white",
+            "successNodeId": "sc1_survey_lady_ok",
+            "failNodeId": "sc1_survey_lady_fail"
+          }
+        },
+        {
+          "id": "survey_leave",
+          "label": "算了。他们都在赶路，都有每天要看的东西，无人在意我们两个。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_survey_man_reply": {
+      "id": "sc1_survey_man_reply",
+      "entries": [
+        {
+          "speaker": "路人（干咳的男人）",
+          "speakerKind": "npc",
+          "text": "他被问得一愣，皱着眉头回忆了一阵——仿佛问题是用外语提出来的。随后草率地笑了一下：“路嘛，踩多了可不就低了？那边的天蓝得也快下雨了，你俩是查水表的？”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S边听边飞快记录，不时看向你郑重地点下头：“明白，这是第三例相似表述。”"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "就这样，你们又多了一天荒诞不经、难以总结规律的调查成果。而且全都是自费的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "survey_man_close",
+          "label": "放他走。继续维持这种事不关己的打量。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_survey_lady_ok": {
+      "id": "sc1_survey_lady_ok",
+      "onEnterClue": "absurd_survey",
+      "onEnterFlags": [
+        "flag_did_survey"
+      ],
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "短发老太太两手捏在书包肩带上，被一种病态的果决驱使着，几乎要从你们中间穿过去。但你和S的夹角站位恰到好处地卡住了半步。"
+        },
+        {
+          "speaker": "路人（唱歌的短发老太太）",
+          "speakerKind": "npc",
+          "text": "歌声停了半秒，她头也没偏，吐出一句比你的提问还要荒谬的回答：“锅盖翻过来就能盛住云，进村往左拐第三家千万别去吃肉。”说完又接着唱起来，走得比你们快得多。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S猛地抬头看你，眼神发亮：“左拐第三家——她知道村里的事！”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "survey_lady_close",
+          "label": "“记下来吧，别声张。”（其实你去年就吃过那家僵尸肉。）",
+          "closeDialogue": true,
+          "setFlags": [
+            "flag_warned_diner"
+          ]
+        }
+      ]
+    },
+    "sc1_survey_lady_fail": {
+      "id": "sc1_survey_lady_fail",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你刚清了清嗓子，短发老太太两手紧捏书包肩带，唱着歌径直从你阴影边掠了过去，连余光都没给你们。旁边那个小个子年轻人正以迷惑的喜悦望着天空，像完全忘了自己笑的原因。"
+        },
+        {
+          "speaker": "影子学",
+          "speakerKind": "skill",
+          "skillId": "shadowcraft",
+          "text": "比较不利的是：我们跟这里越来越熟了，却还想动用所剩不多的陌生感作出无所谓的样子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "survey_lady_fail_close",
+          "label": "咳嗽一声，和S各自把视线挪回地面。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_landlord_memory": {
+      "id": "sc1_landlord_memory",
+      "onEnterClue": "landlord_dead_cat",
+      "onEnterThought": "hoard_safety",
+      "onEnterItem": "loose_cigarettes",
+      "onEnterFlags": [
+        "flag_landlord_recalled",
+        "flag_house_unlocked"
+      ],
+      "onEnterXp": 25,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "高架桥底水泥柱投下厚重的阴凉。搬出房东的屋子后，你们在这个桥洞里已经睡惯了硬地。每天醒来先花两三分钟揉搓肌肉，转脖子，活动骨头。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "前几天收拾东西时，在房东蚊帐后的垃圾山里翻出了一只干硬扁平的死猫，毛毡下粘着压平的老鼠屎和成群压扁的空壳蟑螂。偏偏S的裤腿还卷走了一只房东的袜子，掉在了大街上。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "昨天直属女上司终于打来电话，要求必须深入北边那个村子展开调查。她说桥洞北侧那栋老房子是她家的，钥匙藏在门口脚垫下面——但强调白天得先去村里踩点。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "landlord_think_last_year",
+          "label": "回想去年在那个村子里搞砸的事。",
+          "nextNodeId": "sc1_last_year_secret",
+          "setFlags": [
+            "flag_recalled_last_year"
+          ]
+        },
+        {
+          "id": "landlord_close",
+          "label": "活动一下僵硬的脖子，走出桥洞。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_last_year_secret": {
+      "id": "sc1_last_year_secret",
+      "entries": [
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "上次你搞砸了，就在北边那个村里。但那能怪你？没人知道那个农村里都是些什么人……来了才知道。目前你们一直在外围打转，S还没进村——不用头碰一碰，他不会知道的。"
+        },
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你不想告诉S你去过那里。这种狗屁事情你越想远离，疑虑就越像稻草，在背后越堆越高。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "last_year_close",
+          "label": "什么也不说，转身朝铁丝网与铁路那边走。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_house_front_door": {
+      "id": "sc1_house_front_door",
+      "onEnterItem": "doormat_key",
+      "onEnterFlags": [
+        "flag_house_unlocked"
+      ],
+      "onEnterXp": 15,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "桥洞北侧的一栋灰色旧平房。门口地上摆着一块磨得发白的脚垫，女上司在电话里说钥匙就压在下面，屋里日常起居的东西一应俱全。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "虽然她嘱咐白天应该先去村里踩点，但门锁就在眼前。随时都可以进去躲一躲风。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "enter_house_now",
+          "label": "摸出脚垫底下的钥匙，拧开门锁进入老屋。",
+          "transitionScene": "house",
+          "closeDialogue": true
+        },
+        {
+          "id": "stay_outside_house",
+          "label": "先不进去。顺着铁路和沟渠去村口看看。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_railway_crossing": {
+      "id": "sc1_railway_crossing",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "梯形铁路路基高高隆起，铺满形状极不自然的干燥碎石，像沙子一样。铁道口那根黄黑斜纹的挡杆悬在半空，随时准备“噔噔噔噔”落下来隔断车辆和行人。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "铁轨底下沿着一整排绿色铁丝网挖着一道常年干涸的水泥沟渠，把铁路碎石和荒废农田硬生生切成了两边。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rail_close",
+          "label": "顺着铁丝网外围往东走，寻找可以穿过的地方。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_fence_hole": {
+      "id": "sc1_fence_hole",
+      "onEnterItem": "rusty_pliers",
+      "onEnterXp": 20,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "这里是水泥沟渠和天然土沟的交界点。有人利用纵向汇流的趋势，用老虎钳在绿色铁丝网上掰出了一个洞。一把沾着暗绿漆屑的老虎钳就遗落在渠边的干草丛里。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "铁网另一边满眼是荒废土埂、晒蔫儿的半绿半黄藤蔓和茂密野草。钻过去得缩紧胳膊侧身探路，干草茎会在耳朵后面簌簌断裂。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fence_crawl_in",
+          "label": "带S半蹲着钻过铁丝网破洞，穿过干渠土埂进村。",
+          "nextNodeId": "sc1_fence_crawl_after",
+          "setFlags": [
+            "flag_crawled_hole",
+            "flag_entered_village",
+            "flag_fence_crossed"
+          ],
+          "addClue": "unlocked_fence_gate",
+          "grantXp": 20
+        },
+        {
+          "id": "fence_hole_wait",
+          "label": "先沿着铁丝网再往东看看，说不定有别的口子。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_fence_crawl_after": {
+      "id": "sc1_fence_crawl_after",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "钻过破洞在野草里侧身挤了十几分钟，你一个趔趄跳下土埂。突然，S从身后戳了你的脊梁骨一下。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“刚才其实不用那么早就从那个洞钻到这边。往东走铁丝网上有个门。”他顺手拉了一把东边那扇编得规规矩矩的活动门——门开了。“这扇就没有锁。”"
+        },
+        {
+          "speaker": "L",
+          "speakerKind": "L",
+          "text": "“不，你不明白，早点过来适应这些杂草对我们没有坏处。”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“听起来你是真的去过那个村子。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "crawl_kick_door",
+          "label": "伸脚勉强踢了一下那扇打开的门：“你就理解成我去过吧。”——走向北边的村口。",
+          "teleportTo": {
+            "x": 11.5,
+            "z": -29.5
+          },
+          "closeDialogue": true,
+          "adjustDetachment": -1
+        }
+      ]
+    },
+    "sc1_fence_gate": {
+      "id": "sc1_fence_gate",
+      "onEnterClue": "unlocked_fence_gate",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "绿色铁丝网上编着一扇规规矩矩的活动门。你本以为这种门往往是上了锁的，但伸手一拉，门轴干响一声就敞开了。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S盯着敞开的铁网门，呼气声很重：“门根本没锁。穿过这条土埂和碎石路，前面就是那个村子了。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gate_enter_village",
+          "label": "穿过铁丝网活动门，沿坑洼土路前往北边村口。",
+          "setFlags": [
+            "flag_used_gate",
+            "flag_entered_village",
+            "flag_fence_crossed"
+          ],
+          "teleportTo": {
+            "x": 15.5,
+            "z": -29
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "gate_back_street",
+          "label": "穿过活动门回到南边外围街区。",
+          "teleportTo": {
+            "x": 15.5,
+            "z": 4.5
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "gate_stay",
+          "label": "先站在铁网门边观察一下地形。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gatekeeper_entry": {
+      "id": "sc2_gatekeeper_entry",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "窄路口的哨岗没有岗亭。一个极其胖的人搬了个小马扎坐在路边，把帆布压到几乎贴地，他自己就像一座岗亭。他套着极薄的黑衣服，肚子从衣缝里挤出来，像个线条不太明显的葫芦。"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "他摆出严肃的样子，细小的眼睛从圆脸的肉缝里挤出来：“哪儿来的？进村干什么？”"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "很明显，他已经把去年的你忘了。你认得他——左拐第三家饭馆就是他家开的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_say_diner",
+          "label": "“外面来的，进去找人。想先找个饭馆吃饭，附近有没有好点的？”",
+          "onceFlag": "flag_asked_gatekeeper_restaurant",
+          "maxDay": 2,
+          "nextNodeId": "sc2_gatekeeper_diner",
+          "addClue": "zombie_meat_diner",
+          "setFlags": [
+            "flag_met_gatekeeper",
+            "flag_asked_gatekeeper_restaurant"
+          ]
+        },
+        {
+          "id": "gk_recursive_finale",
+          "label": "【终局对质】看着此刻瘫在绒布沙发上的看门人，问他：“谁雇了你？”",
+          "requireFlag": "flag_ready_final_gate",
+          "nextNodeId": "sc2_final_recursive"
+        },
+        {
+          "id": "gk_leave_quiet",
+          "label": "点点头，绕过他往村子深处的水泥窄巷走。",
+          "setFlags": [
+            "flag_met_gatekeeper"
+          ],
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gatekeeper_diner": {
+      "id": "sc2_gatekeeper_diner",
+      "entries": [
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“这样吧……进去左拐第三家，就他家还可以。你们自己去找找。”"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "是的，就是他家开的饭馆。你记得清清楚楚：从冰柜拿出来没有颜色的“僵尸肉”，清汤寡水上泛着一层肥油和烂菜叶，一点盐味儿也没有。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "拐进巷道后，你问S饿不饿。S摇摇头：“不饿，还没觉得饿。”说完他径直走到东侧路沿，竟整个人趴在水泥地上往下窥视。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gk_diner_close",
+          "label": "去东边路沿看看S究竟在趴着盯什么。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_s_peering": {
+      "id": "sc2_s_peering",
+      "onEnterClue": "s_peering_slit",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "水泥路基高过两旁的房子，中间隔着三四米的空隙。S像战壕里的士兵一样直接趴在水泥路面上，半个头探出路沿，手掌罩在额头上左右挪动，死盯着底下刷白院墙里的一小截深棕色木窗框。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“等一下，里面好像有动静。我看到了人。”他连你的跺脚声都听不见，调查本插在他屁股后面的裤兜里，露出来半截。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "你冷得浑身发麻，只能站着搓手、哈气、绕着S松松垮垮沾满土的黑裤腿踱步。眼前的这个人不太像你印象中的S——原来他是真的死脑筋，是真的认真。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "回头看路口！看门人正慢悠悠朝这边走过来，一只手插在裤兜里，另一只手扶在摇摇晃晃的肚子上，像个护着胎儿的孕妇。他走到你面前停住了。"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“你们去吃过饭了吗？”他把头错过你的肩膀，几乎是对着地上的S问的，“这都快天黑了，你们下午才过来还能干些什么？”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "geology_bluff_check",
+          "label": "【影子学 · 红色检定】信口胡诌：“我们是地质队的，他在勘探岩层构造，今天只是初勘踩点。”",
+          "forbidFlag": "flag_geology_resolved",
+          "check": {
+            "id": "chk_geology_bluff",
+            "skill": "shadowcraft",
+            "difficulty": 10,
+            "kind": "red",
+            "successNodeId": "sc2_geology_success",
+            "failNodeId": "sc2_geology_fail",
+            "modifiers": [
+              {
+                "thought": "shadow_loyalty",
+                "bonus": 1,
+                "label": "影子对人很忠诚 (+1)"
+              },
+              {
+                "clue": "loose_red_bricks",
+                "bonus": 1,
+                "label": "懂点地面与石子 (+1)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "geology_already_done",
+          "label": "想起刚才S起身拍裤子时的傻笑：“整理好了再给你看吧。”",
+          "requireFlag": "flag_geology_resolved",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_geology_success": {
+      "id": "sc2_geology_success",
+      "onEnterFlags": [
+        "flag_geology_resolved",
+        "flag_house_unlocked"
+      ],
+      "onEnterClue": "geology_cover_story",
+      "onEnterThought": "geology_method",
+      "entries": [
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“怎么又是地质队？去年就有过地质队。为什么没带尺子、照相机那些的？”"
+        },
+        {
+          "speaker": "L",
+          "speakerKind": "L",
+          "text": "“今天只是初勘目测。我们有锤子、卷尺，还有全站仪。其实我们这行也是体力活儿，名字唬人罢了，千万别让认识的人来干地质。”"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "他嘀咕着以前搞科研的老踩坏庄稼顺走菜，警告了你们两句。S从地上回过脖子看了他一眼——两人目光对上，看门人眼里闪过一丝怀疑，但把握不住，摆摆手走了。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S站起来随意拍了两下裤子，掏出黑皮本写了一阵。你想看，他傻笑一下收进兜里：“还没什么大不了的发现，以后整理好了再给你看吧。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "geo_succ_to_house",
+          "label": "【推进至第三天清晨 · 07:20】去女上司留下的 304 空置公寓过夜。",
+          "advanceToDay": 3,
+          "setTimeOfDay": "07:20",
+          "setFlags": [
+            "flag_geology_cover"
+          ],
+          "transitionScene": "house",
+          "closeDialogue": true
+        },
+        {
+          "id": "geo_succ_stay",
+          "label": "先在村里再走走，稍后再去老屋。",
+          "setFlags": [
+            "flag_geology_cover"
+          ],
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_geology_fail": {
+      "id": "sc2_geology_fail",
+      "onEnterFlags": [
+        "flag_geology_resolved",
+        "flag_house_unlocked",
+        "flag_geology_cover"
+      ],
+      "onEnterClue": "geology_cover_story",
+      "onEnterThought": "geology_method",
+      "entries": [
+        {
+          "speaker": "L",
+          "speakerKind": "L",
+          "text": "“我们是地质队的……全站仪、锤子、卷尺都没带，因为……今天忘了。”声音在冷风里听起来干巴巴的。"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "胖子的眼睛眯成两道深缝，盯着趴在地上的S看了足足十秒：“去年也是这么说的。每次你们这种外地人一走，村里就丢东西。天黑前赶紧滚出去，别踩别人菜地。”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "等看门人走远，S拍拍灰站起身，没看你，把本子飞快合上塞回兜里。你能感觉到他对你的那套说辞已经彻底不抱指望了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "geo_fail_to_house",
+          "label": "【推进至第三天清晨 · 07:20】赶在天黑前撤回女上司的 304 空置公寓。",
+          "advanceToDay": 3,
+          "setTimeOfDay": "07:20",
+          "transitionScene": "house",
+          "adjustSuspicion": 2,
+          "closeDialogue": true
+        },
+        {
+          "id": "geo_fail_stay",
+          "label": "硬着头皮在窄巷里再看一眼。",
+          "adjustSuspicion": 2,
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_gray_buildings": {
+      "id": "sc2_gray_buildings",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "超出路面的房子像厂房的大楼，外墙灰色，窗户开在很高的地方，窗玻璃发绿，蒙着厚灰。很多片玻璃都被砸碎了，却没有任何声音从里面传出。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "门全是两扇：要么粗厚的木板条门，要么刷漆的劣质铁皮门，漆皮跟铁皮分离，一坨一坨地剥落，既像规则又像不规则。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gray_close",
+          "label": "收回视线。路面沙石松散，脚底有点打滑。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_back_path": {
+      "id": "sc2_back_path",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你从侧面认出了去年事情最紧急时走过的那条窄路：满地踩上去呲呲直响的破矿泉水瓶、瓦片，以及干涸的水沟。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "你喜欢绕路，像做贼一样谨慎、大胆。第二天下午再来村口时，你甚至放任S一个人笑着跟看门人打招呼拐进左巷，自己躲在石棉瓦缝后面偷看他，被静电刺痛了指尖，嘴里还吃到一根头发。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "back_path_close",
+          "label": "离开这条夹缝。这不能算是背叛，是放任。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_clock_and_fan": {
+      "id": "sc3_clock_and_fan",
+      "onEnterClue": "wall_clock_and_fan",
+      "onEnterThought": "retirement_sofa",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "一大面刷白的墙，高处挂着一只方形圆角的钟，不知在这里走了多久，没有坏的迹象。左边的墙角摆着一个电风扇，风扇头是黑色的，歪的，电线垂在地板上，蜷曲得有种老了的感觉，僵化。"
+        },
+        {
+          "speaker": "元文本 · 墙上的贴纸",
+          "speakerKind": "meta",
+          "text": "（墙角贴着几张格子稿纸，用圆珠笔写着：这间屋子比外面更冷 / 时间只对着不看本子的人走。）"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "从房东的垃圾山到这间空屋——从最多到最少，你不习惯。那里需要小心不引起雪崩，这里则需要一次地震。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "clock_recall_calls",
+          "label": "想起屋里连部电话都没有——以及从前给女上司打过的那些电话。",
+          "nextNodeId": "sc3_superior_calls",
+          "addClue": "superior_desk_taps"
+        },
+        {
+          "id": "clock_close",
+          "label": "不再盯着钟看。去看看沙发和桌子。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_superior_calls": {
+      "id": "sc3_superior_calls",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你甚至没见过女上司几次，只有声音，更早以前只有手指敲击木桌的哒哒声。你一遍遍在听筒里请示：“我应该去A地考察吗？或是先去D城拜访某某？”"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "那边永远是沉默、叹气、不耐烦地敲桌子，然后挂断。你差点补上一句“我完全相信上级的英明和睿智”，但没说——说多了他们反而觉得你在嘲讽。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "calls_close",
+          "label": "挂断回忆。电话费本来也很难报销。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_sofa_standoff": {
+      "id": "sc3_sofa_standoff",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "昨晚你和S就坐在这张破布沙发上，隔着一个人的空位。你问他：“今天有什么收获吗？”他像没听见。你加大声音再问，他只是颤了一下肩膀，打了个哈欠。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "他不停来回翻那本黑皮本子，故意用指头沾口水去翻，发出很响的声音。纸页像是染了皮肤病。你们在暗中较劲看谁先忍不住站起来关灯——结果灯黑了，是S关的。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "今早醒来时，床没有睡过的迹象。S消失了。可你口袋已经空了，一直指望着S吃饭。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sofa_sit_retire",
+          "label": "往后靠在沙发背上，把后脑勺完全贴住，盯着墙缝里那道黑色裂纹。",
+          "nextNodeId": "sc3_sofa_reflection",
+          "setFlags": [
+            "flag_sat_on_sofa"
+          ]
+        },
+        {
+          "id": "sofa_close",
+          "label": "站起来。去翻翻桌子上S留下的本子。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_sofa_reflection": {
+      "id": "sc3_sofa_reflection",
+      "entries": [
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "如果退休了买不起沙发，就在别人的沙发里躺下来直到被驱赶——最好是个黑色皮沙发，好过眼前这个布沙发。你什么都缺，缺配枪，缺纹身，唯独不缺停下来不动的意志。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sofa_ref_close",
+          "label": "起身。桌上那本硬皮本子还在刺眼地摆着。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_notebook_water": {
+      "id": "sc3_notebook_water",
+      "onEnterClue": "thin_notebook_pages",
+      "onEnterItem": "wet_black_notebook",
+      "onEnterXp": 30,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "桌子上放着S的黑皮笔记本和一只装满凉自来水的玻璃杯。没有钢笔——钢笔是他自己买的，他随身带着。你翻开本子：电话号码、单词、公式、乱画的线、标着 p.13 和 p.103 的无关摘抄，中间缺了一大截页数。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "这本子薄得不像话，像拔光了毛的落汤鸡，甚至板鸭。前几天明明很厚！他不是忘了带，他是故意把假本子留给你——交出一部分，保留最秘密的部分。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "你对案子早就没指望了。你唯一的热情大概在于揭露本子，揭露S。刚洗完的手还湿着，一碰钢笔字就全花了，惨不忍睹。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nb_pour_water_ending",
+          "label": "【终局选择 · 浇透本子】顺手撕掉最新的几页，再端起水杯把整个本子浇个透，留着倒伏的杯子原地退役。",
+          "triggerEnding": "waterlogged_retirement",
+          "setFlags": [
+            "flag_poured_water"
+          ],
+          "closeDialogue": true
+        },
+        {
+          "id": "nb_inspect_tear_check",
+          "label": "【地面学 · 白色检定】别急着毁掉它——凑近检查书脊处一毫米一毫米的撕痕。",
+          "check": {
+            "id": "chk_inspect_tear",
+            "skill": "groundology",
+            "difficulty": 9,
+            "kind": "white",
+            "successNodeId": "sc3_notebook_s_pov",
+            "failNodeId": "sc3_notebook_tear_fail",
+            "modifiers": [
+              {
+                "clue": "s_peering_slit",
+                "bonus": 2,
+                "label": "见过S认真的样子 (+2)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nb_close",
+          "label": "合上本子。先去窗边听听外面的声音。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_notebook_tear_fail": {
+      "id": "sc3_notebook_tear_fail",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "字迹丑得像一面堆砌过度、腻子刮得不均匀的墙。你盯着那些断掉的纸边，只觉得越看越难看，水杯就在手边。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nb_fail_close",
+          "label": "先把手擦干，去窗边看看。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_notebook_s_pov": {
+      "id": "sc3_notebook_s_pov",
+      "onEnterFlags": [
+        "flag_discovered_s_pov",
+        "flag_ready_final_gate"
+      ],
+      "entries": [
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "撕痕很新，是一毫米一毫米屏着气扯下来的。就在背面一页的压痕里，你辨认出S昨夜写给自己的几行字——字迹竟瞬间把视点翻转到了S的眼睛后面。"
+        },
+        {
+          "speaker": "S（视点翻转 · 第六节）",
+          "speakerKind": "S",
+          "text": "“L是个可笑的人，一个寡淡、早衰的人。他驼着背，走路把腿叉成八字，从不看该看的地方，只看地面。他不是我的朋友，也算不上同事，只是个一起出差的人。我故意在手指上沾口水翻页，看他能忍我到什么程度。”"
+        },
+        {
+          "speaker": "S（视点翻转 · 第七节）",
+          "speakerKind": "S",
+          "text": "“我一大早就出门了。那时候L在沙发上睡得像死了一样。我把真正记着东西的几页扯下来装进兜里，踮着脚拧开门锁。现在我正走向村口，天完全是阴的，一片毫无特征的灰色。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pov_become_s_ending",
+          "label": "【终局选择 · 切换为S的视点】留L在沙发上沉睡，以S的身份独自穿过铁网门进村。",
+          "switchPerspective": "S",
+          "triggerEnding": "s_perspective_departure",
+          "closeDialogue": true
+        },
+        {
+          "id": "pov_chase_s_gate",
+          "label": "【推进至第四天黎明 · 06:45】立刻出门追去清晨的村口——去见穿黑色面包服的看门人和S。",
+          "advanceToDay": 4,
+          "setTimeOfDay": "06:45",
+          "setFlags": [
+            "flag_ready_final_gate"
+          ],
+          "transitionScene": "district",
+          "teleportTo": {
+            "x": 18,
+            "z": -32
+          },
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_window_paranoia": {
+      "id": "sc3_window_paranoia",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "墙上挂着一只突兀的画框，框里像是另一条没有尽头的走廊。而窗外从傍晚起就一直有脚步声、说话声，此后一直是悉悉簌簌摩擦地面的声音。"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "有人在追杀你。不仅仅是预感。但凡屋子里还有其他人，也不会只有你一个人这样想。可屋里只有你一个，只有你被盯着。"
+        },
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你突然想起从前那伙散伙儿很久的朋友——你们一起犯过点事儿，住在一间堆满破烂、谁也不敢太勤快去收拾的屋子里。饿了就煮挂面，有时候软一点，有时候硬一点。像你这样的人，是永远不会嫌弃自己寡淡的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "win_listen_check",
+          "label": "【狭缝疑心 · 白色检定】屏住呼吸贴近窗缝，辨认外面的悉悉簌簌究竟是谁。",
+          "forbidFlag": "flag_ready_final_gate",
+          "check": {
+            "id": "chk_window_sound",
+            "skill": "paranoia",
+            "difficulty": 9,
+            "kind": "white",
+            "successNodeId": "sc3_window_success",
+            "failNodeId": "sc3_window_fail",
+            "modifiers": [
+              {
+                "thought": "hoard_safety",
+                "bonus": 1,
+                "label": "东西是不懂背叛的 (+1)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "win_close",
+          "label": "离开窗边。东西是不懂背叛的，除非你自己找不到它。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_window_success": {
+      "id": "sc3_window_success",
+      "onEnterFlags": [
+        "flag_ready_final_gate"
+      ],
+      "entries": [
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "那不是追杀者。那是远方铁道口黄黑斜纹挡杆“噔噔噔噔”落下的声音，混着S踮脚离开门口时鞋底擦过水泥沙粒的回响。他往村口去了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "win_succ_go_gate",
+          "label": "【推进至第四天黎明 · 06:45】推开公寓铁门，去清晨的村口找S和看门人。",
+          "advanceToDay": 4,
+          "setTimeOfDay": "06:45",
+          "transitionScene": "district",
+          "teleportTo": {
+            "x": 18,
+            "z": -32
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "win_succ_stay",
+          "label": "先去再看一眼桌上的本子。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_window_fail": {
+      "id": "sc3_window_fail",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "脑袋发晕，屋里的东西似乎在晃，拉成了一道影子或线。你突然反应过来，那只是肚子饿了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "win_fail_close",
+          "label": "退回屋子中间。连挂面这里也没有。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc3_door_exit": {
+      "id": "sc3_door_exit",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "老屋的铁门微微发潮，脚垫底下放着女上司留的钥匙。门外是一片毫无特征的灰色阴天。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "door_go_village_final",
+          "label": "【推进至第四天黎明 · 06:45】推门出去，直奔清晨的村口（与S和看门人汇合）。",
+          "advanceToDay": 4,
+          "setTimeOfDay": "06:45",
+          "setFlags": [
+            "flag_ready_final_gate"
+          ],
+          "transitionScene": "district",
+          "teleportTo": {
+            "x": 18,
+            "z": -32
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "door_go_outside",
+          "label": "回到高架桥洞外的街区。",
+          "transitionScene": "district",
+          "teleportTo": {
+            "x": -30,
+            "z": -18.5
+          },
+          "closeDialogue": true
+        },
+        {
+          "id": "door_stay",
+          "label": "把门关好，留在屋里。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc2_final_recursive": {
+      "id": "sc2_final_recursive",
+      "onEnterClue": "recursive_mayor_note",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "连七点钟都不到。看门人今天换了一件黑色的面包服，不再坐马扎，而是瘫在一张满是暗红菱形图案的浅棕绒布沙发上，肚子堆在沙发上像充了气的山坡。一条胳膊抬成圆弧遮住半张脸，只露着眼睛。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S站在一旁，直接问他：“谁雇了你？”"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“村长？”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“谁是村长？”"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“我。”"
+        },
+        {
+          "speaker": "狭缝疑心",
+          "speakerKind": "skill",
+          "skillId": "paranoia",
+          "text": "不，他不是村长，他怎么成了村长。去年还不是。"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "“谁雇了你？”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“我。”"
+        },
+        {
+          "speaker": "看门人",
+          "speakerKind": "npc",
+          "text": "看门人伸出胖手指着你：“那他呢？”"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“他自己。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "final_confirm",
+          "label": "“是这样吗？”——“就这么回事儿。”（完成归档）",
+          "triggerEnding": "recursive_gatekeeper",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_talk_s": {
+      "id": "sc1_talk_s",
+      "entries": [
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "S站定在你半步之外，手指夹着那本薄薄的黑皮小本子。他没有立刻抬头，先顺着你的视线扫了一眼脚下的砖缝。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“今天还是先在街面上转一圈，还是直接趟过北边那片荒草滩？我刚把昨天那条干渠的位置又描了一遍。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk_s_notes",
+          "label": "“把你刚才记的东西给我看一眼。”",
+          "onceFlag": "flag_checked_s_street_notes",
+          "nextNodeId": "sc1_talk_s_notes",
+          "grantXp": 10
+        },
+        {
+          "id": "talk_s_posture",
+          "label": "“站得别那么拘束。靠站牌或者看地面，别让人一眼看出我们没正经事干。”",
+          "onceFlag": "flag_coached_s_posture",
+          "nextNodeId": "sc1_talk_s_posture",
+          "adjustDetachment": 1,
+          "grantXp": 10
+        },
+        {
+          "id": "talk_s_leave",
+          "label": "“先走着看吧。”",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_talk_s_notes": {
+      "id": "sc1_talk_s_notes",
+      "entries": [
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "他翻开本子，纸页上密密麻麻写着日期、地砖倾斜的角度、还有几个没写完的人名。墨水有点洇。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "他抄得比你还认真。可越是把这些零碎细节写进横线本里，它们就越显得像一份毫无病症的病历。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“对了，刚才路过第四办事处公告板墙根的时候，我瞅见窗台边卡着支旧钢笔，还有半张地质队的废传单。你要不要过去顺手捡起来？”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk_s_notes_back",
+          "label": "“知道了，我们继续看。”",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_talk_s_posture": {
+      "id": "sc1_talk_s_posture",
+      "entries": [
+        {
+          "speaker": "影子学",
+          "speakerKind": "skill",
+          "skillId": "shadowcraft",
+          "text": "S点了点头，把肩膀放松了半寸，试着像你一样把两臂抱在胸前。效果比上周自然多了。"
+        },
+        {
+          "speaker": "S",
+          "speakerKind": "S",
+          "text": "“街边那些人其实根本懒得管我们是谁。只要你不主动凑上去盘问，他们顶多把我们当成市政抄表员。”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk_s_posture_end",
+          "label": "“那就保持这个距离。”",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_netbar_wall": {
+      "id": "sc1_netbar_wall",
+      "onEnterXp": 15,
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "第四办事处蒙着油雾的玻璃窗里透出微弱的冷白灯光，几台老式终端机闪着蓝灰色的幽光。墙皮上层层叠叠贴满褪色的招租、停水通知和旧年工程测绘的告示。"
+        },
+        {
+          "speaker": "地面学",
+          "speakerKind": "skill",
+          "skillId": "groundology",
+          "text": "窗台水泥边沿卡着一支掉漆的廉价钢笔，脚边还粘着半张被雨水泡皱的《水文地质初勘通知》传单。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "netbar_take_pen",
+          "label": "把掉漆钢笔和旧地质测绘传单收进外套口袋。",
+          "forbidFlag": "flag_took_netbar_gear",
+          "setFlags": [
+            "flag_took_netbar_gear"
+          ],
+          "addItem": "fountain_pen",
+          "grantXp": 20,
+          "nextNodeId": "sc1_netbar_took"
+        },
+        {
+          "id": "netbar_peek_inside",
+          "label": "隔着沾灰的玻璃往办事处里面看一眼。",
+          "onceFlag": "flag_peeked_office",
+          "nextNodeId": "sc1_netbar_peek"
+        },
+        {
+          "id": "netbar_leave",
+          "label": "转身回到人行道。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_netbar_took": {
+      "id": "sc1_netbar_took",
+      "onEnterItem": "survey_flyer",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "你把钢笔别进胸口口袋，又将那半张皱巴巴的旧测绘传单对折收好。纸面发硬，带着潮湿的浆糊味。"
+        },
+        {
+          "speaker": "影子学",
+          "speakerKind": "skill",
+          "skillId": "shadowcraft",
+          "text": "很好。打开随身物品栏把它们装备上——握着钢笔和测绘传单说话，你的神情立刻就像个有编制的勘察员了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "netbar_took_end",
+          "label": "收好东西，继续沿街漫游。",
+          "closeDialogue": true
+        }
+      ]
+    },
+    "sc1_netbar_peek": {
+      "id": "sc1_netbar_peek",
+      "entries": [
+        {
+          "speaker": "叙述",
+          "speakerKind": "narrator",
+          "text": "里面烟雾沉沉，几个背影弓在塑料椅上盯着老旧终端，谁也没往窗外看。只有玻璃把你和 S 模糊拉长的轮廓反照了出来。"
+        },
+        {
+          "speaker": "停驻意志",
+          "speakerKind": "skill",
+          "skillId": "inertia",
+          "text": "花点零钱在暖气边坐一下午，比在外面吹冷风调查一个根本没写明目标的村子体面多了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "netbar_peek_leave",
+          "label": "离开橱窗。",
+          "closeDialogue": true
+        }
+      ]
+    }
+  },
+  "items": {
+    "landlord_rent_receipt": {
+      "id": "landlord_rent_receipt",
+      "name": "撕烂的欠租收据",
+      "subtitle": "口袋杂物 · 停驻意志 +1",
+      "description": "从14室囤积癖房东手里扯下的半张缺页收据，上面用铅笔歪斜地扣除了半把挂面的钱。",
+      "skillBonus": {
+        "inertia": 1
+      },
+      "slot": "pocket"
+    },
+    "bureau_cipher_card": {
+      "id": "bureau_cipher_card",
+      "name": "第四局外勤联络卡",
+      "subtitle": "证件证物 · 狭缝疑心 +1，影子学 +1",
+      "description": "印着褪色双环旧戳与分机号“404-09”的硬纸卡，来自破产共和国早已空置的第四调查局。",
+      "skillBonus": {
+        "paranoia": 1,
+        "shadowcraft": 1
+      },
+      "slot": "document"
+    },
+    "fountain_pen": {
+      "id": "fountain_pen",
+      "name": "掉漆钢笔",
+      "subtitle": "随身工具 · 地面学 +1",
+      "description": "笔帽咬过一圈浅牙印。握着它站在没什么大病的街区对面，仿佛真的必须出具一份庄严的诊断处方。",
+      "skillBonus": {
+        "groundology": 1
+      },
+      "slot": "hand"
+    },
+    "survey_flyer": {
+      "id": "survey_flyer",
+      "name": "旧地质测绘传单",
+      "subtitle": "掩护证物 · 影子学 +1",
+      "description": "从第四办事处公告板撕下的半张废纸，印着“水文与地质初勘”几个褪色字样。折起来塞进兜里，应付盘问时能唬住人。",
+      "skillBonus": {
+        "shadowcraft": 1
+      },
+      "slot": "document"
+    },
+    "loose_cigarettes": {
+      "id": "loose_cigarettes",
+      "name": "揉皱的散装烟",
+      "subtitle": "口袋杂物 · 停驻意志 +1",
+      "description": "从桥洞纸箱缝里翻出的半包受潮廉价烟。抽不抽无所谓，捏在手里能让你在原地多耗十分钟。",
+      "skillBonus": {
+        "inertia": 1
+      },
+      "slot": "pocket"
+    },
+    "rusty_pliers": {
+      "id": "rusty_pliers",
+      "name": "生锈的老虎钳",
+      "subtitle": "随身工具 · 狭缝疑心 +1",
+      "description": "干渠边捡到的旧钳子，刃口沾着暗绿色铁丝漆屑。有人早就在铁网上开过口子，只是懒得告诉你前面有门。",
+      "skillBonus": {
+        "paranoia": 1
+      },
+      "slot": "hand"
+    },
+    "doormat_key": {
+      "id": "doormat_key",
+      "name": "脚垫下的 304 钥匙",
+      "subtitle": "门禁证物",
+      "description": "女上司留下的黄铜旧钥匙，齿口发乌。没有经费、没有批条，只有这把能打开一间空公寓的钥匙。",
+      "skillBonus": {},
+      "slot": "pocket"
+    },
+    "wet_black_notebook": {
+      "id": "wet_black_notebook",
+      "name": "变薄的黑皮笔记本",
+      "subtitle": "核心证物 · 地面学 +1，狭缝疑心 +1",
+      "description": "硬封皮夹着稀稀拉拉几页水渍纸，中间留着一毫米一毫米撕下的毛边。",
+      "skillBonus": {
+        "groundology": 1,
+        "paranoia": 1
+      },
+      "slot": "document"
+    }
+  },
+  "tasks": [
+    {
+      "id": "task_rental_eviction",
+      "title": "第一天：与囤积癖房东摊牌并致电第四局",
+      "description": "在 14 室的报纸山和挂面捆之间和房东清算房租闹掰，顺便听听墙上那部胶木电话里第四局的回音，然后拎包搬出楼道。",
+      "zone": "rental",
+      "completeFlag": "flag_left_rental"
+    },
+    {
+      "id": "task_sleep_underpass",
+      "title": "第一天夜：搬到西边高架桥洞过夜",
+      "description": "被房东赶出来后天色已暗。往外围大道西侧走，在巨大的混凝土立交桥底下铺好纸箱睡到第二天清晨。",
+      "zone": "underpass",
+      "unlockFlag": "flag_left_rental",
+      "completeFlag": "flag_slept_underpass_day1"
+    },
+    {
+      "id": "task_maintain_poise",
+      "title": "第二天：在外围大道维持巡查的陌生感",
+      "description": "天亮后从桥洞走出，先察看身边的站牌铁杆、松动的深红地砖、公告板，或直接和身后的 S 商量路线。",
+      "zone": "street",
+      "unlockFlag": "flag_slept_underpass_day1",
+      "completeFlag": "flag_shadow_said"
+    },
+    {
+      "id": "task_cross_scrubland",
+      "title": "第二天：趟过荒草滩与铁丝网前往北界",
+      "description": "从街区往北要硬趟过一片长满野芦苇、带刺灌木和泥洼的荒地，留意草丛里的第四局锈蚀接线盒，再穿过绿色铁丝网与铁道。",
+      "zone": "railway",
+      "unlockFlag": "flag_slept_underpass_day1",
+      "completeFlag": "flag_fence_crossed"
+    },
+    {
+      "id": "task_village_recon",
+      "title": "第二天傍晚：应付北界看门人并盯住路沿的 S",
+      "description": "穿过铁丝网后的水泥路高出两旁民宅三四米。村口坐着一个胖看门人，靠近东侧下陷院落时看看 S 会怎么行动。",
+      "zone": "village",
+      "unlockFlag": "flag_visited_village",
+      "completeFlag": "flag_geology_cover"
+    },
+    {
+      "id": "task_empty_house",
+      "title": "第三天：在 304 空置公寓核对黑皮本与座机",
+      "description": "进入桥洞北侧的 304 公寓。清晨屋里只剩挂钟、黑风扇、断线座机和桌上那本薄得不像话的黑皮本。",
+      "zone": "house",
+      "unlockFlag": "flag_house_unlocked",
+      "completeFlag": "flag_ready_final_gate"
+    }
+  ],
+  "passive_barks": [
+    {
+      "id": "bark_rental_clutter",
+      "scene": "rental",
+      "x": -2.4,
+      "z": 1.8,
+      "radius": 4.5,
+      "skillId": "paranoia",
+      "minSkill": 2,
+      "text": "1989年的旧报纸堆得比衣柜还高，空气里浮着受潮挂面和灰尘的酸味——房东正堵在屋子正中。"
+    },
+    {
+      "id": "bark_rental_phone",
+      "scene": "rental",
+      "x": -4.8,
+      "z": 0.2,
+      "radius": 2,
+      "skillId": "inertia",
+      "minSkill": 2,
+      "text": "西墙上那部胶木电话的指示灯一闪一灭，像在催你向早已破产的第四局汇报近况。"
+    },
+    {
+      "id": "bark_spawn_bricks",
+      "scene": "district",
+      "x": -11,
+      "z": 24,
+      "radius": 4.5,
+      "skillId": "groundology",
+      "minSkill": 2,
+      "text": "脚下几块深红地砖踩下去发空，缝隙里塞着干泥与烟头。"
+    },
+    {
+      "id": "bark_bus_stop",
+      "scene": "district",
+      "x": -16.5,
+      "z": 21,
+      "radius": 4.2,
+      "skillId": "shadowcraft",
+      "minSkill": 3,
+      "text": "这根锈铁杆很适合靠着抱起双臂，假装正在评估某种复杂局势。"
+    },
+    {
+      "id": "bark_netbar_wall",
+      "scene": "district",
+      "x": -8.5,
+      "z": 9,
+      "radius": 4.4,
+      "skillId": "paranoia",
+      "minSkill": 2,
+      "text": "第四办事处玻璃里透出的冷白光让人觉得背后有人正顺着反光打量你。"
+    },
+    {
+      "id": "bark_stalls",
+      "scene": "district",
+      "x": 15,
+      "z": 19.5,
+      "radius": 5.5,
+      "skillId": "inertia",
+      "minSkill": 2,
+      "text": "旧三轮与帆布棚摊占去半条路，空气里浮着潮湿木箱和劣质机油味。"
+    },
+    {
+      "id": "bark_underpass",
+      "scene": "district",
+      "x": -31.5,
+      "z": 2.5,
+      "radius": 6.5,
+      "skillId": "inertia",
+      "minSkill": 2,
+      "text": "高架桥底的混凝土发着阴冷的潮气，纸板铺位还留着压出的折痕。"
+    },
+    {
+      "id": "bark_scrubland_weeds",
+      "scene": "district",
+      "x": 6,
+      "z": -3.5,
+      "radius": 6,
+      "skillId": "groundology",
+      "minSkill": 2,
+      "text": "没膝的野芦苇和荆棘灌木死死缠住大衣下摆，每迈一步都沉重得像在泥淖里跋涉。"
+    },
+    {
+      "id": "bark_railway",
+      "scene": "district",
+      "x": -16.5,
+      "z": -13,
+      "radius": 5.5,
+      "skillId": "groundology",
+      "minSkill": 3,
+      "text": "高处路基上的道砟碎石干得像沙子，铁轨微微带着远方货车的余震。"
+    },
+    {
+      "id": "bark_fence_hole",
+      "scene": "district",
+      "x": -2,
+      "z": -11,
+      "radius": 4.8,
+      "skillId": "paranoia",
+      "minSkill": 3,
+      "text": "水泥沟渠边上的铁丝网被人用钳子整齐地掰开了一个能钻过去的口子。"
+    },
+    {
+      "id": "bark_village_gate",
+      "scene": "district",
+      "x": 17.5,
+      "z": -34.5,
+      "radius": 6,
+      "skillId": "shadowcraft",
+      "minSkill": 3,
+      "text": "北界哨岗那个胖子坐在一只小马扎上，不动声色地把整条水泥路堵成了岗亭。"
+    },
+    {
+      "id": "bark_sunken_ledge",
+      "scene": "district",
+      "x": 26,
+      "z": -41.5,
+      "radius": 6.2,
+      "skillId": "paranoia",
+      "minSkill": 3,
+      "text": "路基比下面那些白墙院落足足高出三米——S 突然加快脚步朝路沿冲了过去！"
+    }
+  ]
+}

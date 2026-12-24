@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#171513"/>
+  <path d="M18 18H110M18 110H110M18 18V110M110 18V110" stroke="#6f695d" stroke-width="2"/>
+  <path d="M25 25V103" stroke="#c44836" stroke-width="5"/>
+  <text x="42" y="78" fill="#f1ece0" font-family="serif" font-size="48" font-weight="bold"> spy</text>
+  <rect x="79" y="29" width="37" height="18" fill="none" stroke="#c44836" stroke-width="2"/>
+</svg>
