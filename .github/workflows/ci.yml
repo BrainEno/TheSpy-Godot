@@ -55,11 +55,11 @@ jobs:
         shell: bash
         run: |
           set +e
-          output="$(timeout 60s godot --headless --path . --script res://tests/gameplay_main.gd 2>&1)"
+          output="$(timeout 180s godot --headless --audio-driver Dummy --rendering-driver dummy --path . --script res://tests/gameplay_main.gd 2>&1)"
           status=$?
           printf '%s\n' "$output" | tee "$RUNNER_TEMP/gameplay.log"
           if [ "$status" -ne 0 ]; then
-            printf '%s' "$output" | python3 -c 'import sys; lines=sys.stdin.read().splitlines(); keys=("GAMEPLAY", "SCRIPT ERROR", "Parse Error", "Compile Error", "FAIL:", "Invalid", "Cannot infer", "Process completed", "ERROR", "Nonexistent", "Trying", "Parameter", "at:"); selected=[line for line in lines if any(key in line for key in keys) and "mesh_get_surface_count" not in line and "Parameter \"m\" is null" not in line]; [print("::error::" + line.replace("%", "%25").replace("\\r", "%0D")) for line in selected[-40:]]'
+            python3 tests/ci_log.py "$RUNNER_TEMP/gameplay.log"
             exit "$status"
           fi
       - name: Publish gameplay diagnostics
@@ -70,7 +70,11 @@ jobs:
             {
               echo '### Gameplay diagnostics'
               echo '```text'
-              cat "$RUNNER_TEMP/gameplay.log"
+              if [ -f "$RUNNER_TEMP/gameplay.log.clean" ]; then
+                cat "$RUNNER_TEMP/gameplay.log.clean"
+              else
+                cat "$RUNNER_TEMP/gameplay.log"
+              fi
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi

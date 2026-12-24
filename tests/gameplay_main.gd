@@ -162,12 +162,17 @@ func _run() -> void:
 			app._jump_zone(zone)
 			await process_frame
 		var expected_node := Rules.resolve_interactable_node_id(app.state, definition)
+		print("GAMEPLAY STEP: " + interactable_id + " open")
 		app._on_world_interact(interactable_id)
+		print("GAMEPLAY STEP: " + interactable_id + " opened")
 		await process_frame
+		print("GAMEPLAY STEP: " + interactable_id + " frame")
 		_check(Rules.as_text(app.state.get("active_dialogue_node_id")) == expected_node, "controller opens " + interactable_id)
 		_check(str(app.world.active_interactable_id) == interactable_id, "world interaction pose for " + interactable_id)
 		app._on_ui_action("close_dialogue", null)
+		print("GAMEPLAY STEP: " + interactable_id + " closed")
 		await process_frame
+		print("GAMEPLAY STEP: " + interactable_id + " done")
 
 	app.world.set_process(true)
 	app.ui.set_process(true)
