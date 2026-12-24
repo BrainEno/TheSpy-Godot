@@ -12,6 +12,7 @@ var failed := 0
 func _initialize() -> void:
 	Data.ensure_loaded()
 	_test_content_graph()
+	_test_all_content_execution()
 	_test_initial_state()
 	_test_zones_and_terrain()
 	_test_skill_checks()
@@ -71,6 +72,19 @@ func _test_content_graph() -> void:
 				_check(not Data.thought(str(choice["unlockThought"])).is_empty(), "choice thought resolves")
 			if str(choice.get("triggerEnding", "")) != "":
 				_check(not Data.ending(str(choice["triggerEnding"])).is_empty(), "choice ending resolves")
+
+func _test_all_content_execution() -> void:
+	for node_id in Data.get_section("dialogue_nodes").keys():
+		var initial := Rules.create_initial_game_state()
+		initial["phase"] = "playing"
+		initial["scene"] = "district"
+		var opened := Rules.open_dialogue_node(initial, str(node_id), "test_interactable", null)
+		_check(str(opened.get("active_dialogue_node_id", "")) == str(node_id), "open every dialogue node: " + str(node_id))
+		for choice in Data.node(str(node_id)).get("choices", []):
+			for dice in [[6, 6], [1, 1]]:
+				var result := Rules.apply_dialogue_choice(opened, choice, null, dice)
+				_check(result.has("next_state") and result["next_state"] is Dictionary, "execute choice " + str(choice.get("id", "")) + " with " + str(dice))
+				_check(result.has("roll") and result.has("scene_changed") and result.has("teleport_to"), "choice result shape: " + str(choice.get("id", "")))
 
 func _test_initial_state() -> void:
 	var state := Rules.create_initial_game_state()

@@ -8,6 +8,7 @@ signal interact_requested(interactable_id: String)
 signal zone_changed(zone: String, x: float, z: float)
 signal player_moved(x: float, z: float)
 signal footstep(surface: String)
+signal dialogue_break_requested
 
 const Rules = preload("res://scripts/game_rules.gd")
 const Data = preload("res://scripts/game_data.gd")
@@ -19,6 +20,7 @@ var sketch_mode := false
 var active_scene_id := "district"
 var active_zone := "street"
 var camera: Camera3D
+var world_environment: WorldEnvironment
 var world_root: Node3D
 var player_rig: Node3D
 var companion_rig: Node3D
@@ -30,7 +32,15 @@ var click_target: Variant = null
 var pending_interact_id := ""
 var hovered_interactable_id := ""
 var camera_distance := 1.0
+var wheel_zoom := 1.0
 var ink_intensity := "standard"
+var original_materials: Dictionary = {}
+var sketch_material: StandardMaterial3D
+var sketch_dark_material: StandardMaterial3D
+var active_interactable_id := ""
+var active_pose := "none"
+var active_target_pos := Vector3.ZERO
+var companion_prone := false
 var move_emit_accum := 0.0
 var step_accum := 0.0
 var anim_time := 0.0
@@ -62,7 +72,7 @@ func _ready() -> void:
 	load_scene("district", false)
 
 func _build_lighting() -> void:
-	var world_environment := WorldEnvironment.new()
+	world_environment = WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color("171714")
@@ -199,7 +209,12 @@ func _make_npc(definition: Dictionary) -> Node3D:
 	return root
 
 func load_scene(scene_id: String, finale: bool = false, spawn_override: Variant = null) -> void:
+	_restore_materials()
+	original_materials.clear()
 	active_scene_id = scene_id
+	active_interactable_id = ""
+	active_pose = "none"
+	active_target_pos = Vector3.ZERO
 	if world_root != null:
 		remove_child(world_root)
 		world_root.queue_free()
@@ -230,6 +245,8 @@ func load_scene(scene_id: String, finale: bool = false, spawn_override: Variant 
 		_:
 			_build_district(finale)
 	_refresh_markers()
+	_apply_sketch_materials()
+	companion_prone = scene_id == "district" and game_state.get("flags", []).has("flag_ready_final_gate")
 	player_rig.position = player_pos
 	companion_rig.position = companion_pos
 	companion_rig.visible = scene_id != "house" or bool(game_state.get("flags", []).has("flag_house_unlocked"))
@@ -485,11 +502,94 @@ func _refresh_markers() -> void:
 		marker.name = "Marker_" + id
 		marker_nodes[id] = marker
 
+func _sketch_material(dark: bool = false) -> StandardMaterial3D:
+	if dark and sketch_dark_material == null:
+		sketch_dark_material = _material(Color("36352f"), 1.0)
+	if not dark and sketch_material == null:
+		sketch_material = _material(Color("d8d2c4"), 1.0)
+	var result := sketch_dark_material if dark else sketch_material
+	var ink_multiplier := 0.55 if ink_intensity == "low" else 1.55 if ink_intensity == "bold" else 1.0
+	result.albedo_color = (Color("36352f") if dark else Color("d8d2c4")).darkened(0.08 * ink_multiplier)
+	return result
+
+func _apply_sketch_materials() -> void:
+	if world_environment != null and world_environment.environment != null:
+		world_environment.environment.background_color = Color("f0ede4") if sketch_mode else Color("171714")
+	if sketch_mode:
+		_swap_materials(world_root)
+		_swap_materials(player_rig)
+		_swap_materials(companion_rig)
+	else:
+		_restore_materials()
+
+func _swap_materials(node: Node) -> void:
+	if node == null:
+		return
+	for child in node.get_children():
+		if child is MeshInstance3D and not str(child.name).begins_with("Marker_"):
+			var mesh_instance := child as MeshInstance3D
+			var id := mesh_instance.get_instance_id()
+			if not original_materials.has(id):
+				original_materials[id] = mesh_instance.material_override
+			var dark := mesh_instance is MeshInstance3D and mesh_instance.mesh is PrismMesh
+			mesh_instance.material_override = _sketch_material(dark)
+		_swap_materials(child)
+
+func _restore_materials() -> void:
+	for node in [world_root, player_rig, companion_rig]:
+		_restore_node_materials(node)
+
+func _restore_node_materials(node: Node) -> void:
+	if node == null:
+		return
+	for child in node.get_children():
+		if child is MeshInstance3D:
+			var mesh_instance := child as MeshInstance3D
+			var id := mesh_instance.get_instance_id()
+			if original_materials.has(id):
+				mesh_instance.material_override = original_materials[id]
+		_restore_node_materials(child)
+
+func set_active_interaction(interactable_id: String) -> void:
+	active_interactable_id = interactable_id
+	active_pose = "none"
+	active_target_pos = Vector3.ZERO
+	if interactable_id == "":
+		return
+	for definition in marker_defs:
+		if str(definition.get("id", "")) == interactable_id:
+			active_target_pos = Vector3(float(definition.get("x", 0)), 0, float(definition.get("z", 0)))
+			break
+	if interactable_id == "partner_s":
+		active_target_pos = companion_pos
+	if interactable_id == "rental_phone":
+		active_target_pos = Vector3(-5.25, 0, 0.2)
+	elif interactable_id == "house_landline_phone":
+		active_target_pos = Vector3(-1.4, 0, -4.6)
+	elif interactable_id == "s_peering_wall":
+		active_target_pos = Vector3(33.2, 0, -43.0)
+	match interactable_id:
+		"loose_bricks_spot", "back_narrow_path", "bridge_underpass_camp", "rental_hoard":
+			active_pose = "crouch_ground"
+		"house_notebook_table":
+			active_pose = "inspect_notebook"
+		"house_sofa":
+			active_pose = "sit_sofa"
+		"s_peering_wall":
+			active_pose = "peer_ledge"
+		"rental_phone", "house_landline_phone":
+			active_pose = "use_phone"
+		"partner_s", "rental_s", "rental_landlord", "passerby_survey", "gatekeeper_post", "bus_stop_pole", "street_stalls":
+			active_pose = "lean_talk"
+		_:
+			active_pose = "inspect_wall"
+
 func set_game_state(value: Dictionary) -> void:
 	game_state = value
 	sketch_mode = bool(value.get("sketch_mode", false))
 	if world_root != null:
 		_refresh_markers()
+		_apply_sketch_materials()
 
 func set_phase(value: String) -> void:
 	phase = value
@@ -505,10 +605,12 @@ func set_sketch_mode(value: bool) -> void:
 	sketch_mode = value
 	game_state["sketch_mode"] = value
 	_refresh_markers()
+	_apply_sketch_materials()
 
 func set_settings(value: Dictionary) -> void:
 	camera_distance = float(value.get("camera_distance", 1.0))
 	ink_intensity = str(value.get("ink_intensity", "standard"))
+	_apply_sketch_materials()
 
 func get_player_position() -> Vector2:
 	return Vector2(player_pos.x, player_pos.z)
@@ -528,7 +630,34 @@ func walk_to_and_interact(interactable_id: String) -> void:
 	for definition in marker_defs:
 		if str(definition.get("id", "")) == interactable_id:
 			pending_interact_id = interactable_id
-			click_target = Vector2(float(definition.get("x", player_pos.x)), float(definition.get("z", player_pos.z)))
+			var target_x := float(definition.get("x", player_pos.x))
+			var target_z := float(definition.get("z", player_pos.z))
+			match interactable_id:
+				"house_notebook_table":
+					target_x = 2.42
+					target_z = 1.38
+				"house_sofa":
+					target_x = -0.2
+					target_z = 0.44
+				"house_landline_phone":
+					target_x = -1.4
+					target_z = -3.75
+				"rental_phone":
+					target_x = -4.42
+					target_z = 0.2
+				"rental_landlord":
+					target_x = 0.55
+					target_z = -0.85
+				"s_peering_wall":
+					target_x = 29.85
+					target_z = -43.0
+				"gatekeeper_post":
+					target_x = 17.4
+					target_z = -33.35
+				"partner_s":
+					target_x = companion_pos.x
+					target_z = companion_pos.z
+			click_target = Vector2(target_x, target_z)
 			return
 
 func interact_nearest() -> void:
@@ -571,6 +700,11 @@ func trigger_gesture_pulse(speaker: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if phase != "playing" or modal_blocking:
 		return
+	if event is InputEventMouseButton and event.pressed and (event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+		var direction := -0.06 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.06
+		wheel_zoom = clampf(wheel_zoom + direction, 0.75, 1.45)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var mouse_position: Vector2 = event.position
 		# Marker buttons are also available in the UI; this catches clicks on the
@@ -593,6 +727,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				pending_interact_id = ""
 				get_viewport().set_input_as_handled()
 
+func _break_dialogue_for_movement() -> void:
+	if active_interactable_id == "":
+		return
+	active_interactable_id = ""
+	active_pose = "none"
+	dialogue_break_requested.emit()
+
 func _process(delta: float) -> void:
 	anim_time += delta
 	if fan_rig != null:
@@ -608,6 +749,7 @@ func _process(delta: float) -> void:
 			float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
 		)
 		if input_vector.length() > 0.01:
+			_break_dialogue_for_movement()
 			click_target = null
 			pending_interact_id = ""
 			var forward := Vector2(-camera.global_transform.basis.z.x, -camera.global_transform.basis.z.z).normalized()
@@ -618,6 +760,7 @@ func _process(delta: float) -> void:
 			var target := click_target as Vector2
 			var offset := target - Vector2(player_pos.x, player_pos.z)
 			if offset.length() > 0.18:
+				_break_dialogue_for_movement()
 				_move_player(offset.normalized(), delta)
 			else:
 				click_target = null
@@ -676,15 +819,27 @@ func _update_companion(delta: float) -> void:
 func _update_camera(delta: float, immediate: bool) -> void:
 	if camera == null or player_rig == null:
 		return
-	var offset := Vector3(8.5, 15.5, 23.0) * camera_distance
-	if active_scene_id != "district":
-		offset = Vector3(6.0, 12.5, 17.0) * camera_distance
-	var desired := player_pos + offset + Vector3(0, 1.0, 0)
+	var is_interior: bool = active_scene_id == "house" or active_scene_id == "rental"
+	var inspecting: bool = active_interactable_id != ""
+	var interaction_zoom: float = 0.74 if inspecting else 1.0
+	var zoom: float = camera_distance * wheel_zoom * interaction_zoom
+	var dialogue_offset_x: float = (1.45 if is_interior else 2.15) if inspecting else 0.0
+	var focus_x: float = player_pos.x
+	var focus_z: float = player_pos.z
+	if inspecting:
+		focus_x = player_pos.x * 0.72 + active_target_pos.x * 0.28
+		focus_z = player_pos.z * 0.72 + active_target_pos.z * 0.28
+	var target_x: float = focus_x * 0.65 + dialogue_offset_x if is_interior else focus_x + dialogue_offset_x
+	var target_z: float = focus_z * 0.65 if is_interior else focus_z
+	var target_y: float = 0.95 if inspecting else 1.05
+	var target := Vector3(target_x, target_y, target_z)
+	var base_offset := Vector3(8.8, 11.0, 12.0) if active_scene_id == "rental" else Vector3(9.8, 12.2, 13.4) if active_scene_id == "house" else Vector3(12.6, 15.8, 17.6)
+	var desired: Vector3 = target + base_offset * zoom
 	if immediate:
 		camera.global_position = desired
 	else:
 		camera.global_position = camera.global_position.lerp(desired, 1.0 - exp(-5.0 * delta))
-	camera.look_at(player_pos + Vector3(0, 1.0, 0), Vector3.UP)
+	camera.look_at(target, Vector3.UP)
 
 func _animate_rigs() -> void:
 	var bob := sin(anim_time * 8.0) * 0.018

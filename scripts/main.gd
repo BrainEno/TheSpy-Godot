@@ -47,6 +47,7 @@ func _ready() -> void:
 	world.zone_changed.connect(_on_world_zone)
 	world.player_moved.connect(_on_world_moved)
 	world.footstep.connect(_on_footstep)
+	world.dialogue_break_requested.connect(_on_dialogue_break_requested)
 	ui.action_requested.connect(_on_ui_action)
 	_apply_settings(false)
 	world.game_state = state
@@ -158,6 +159,7 @@ func _on_ui_action(action: String, payload: Variant) -> void:
 			state["active_dialogue_node_id"] = null
 			state["active_interactable_id"] = null
 			state["last_roll"] = null
+			world.set_active_interaction("")
 			sound.play_dialogue_click()
 			_after_state_changed()
 		"marker":
@@ -217,6 +219,7 @@ func _on_world_interact(interactable_id: String) -> void:
 		return
 	var node_id := Rules.resolve_interactable_node_id(state, definition)
 	state = Rules.open_dialogue_node(state, node_id, interactable_id, null)
+	world.set_active_interaction(interactable_id)
 	if interactable_id == "rental_phone" or interactable_id == "house_landline_phone":
 		sound.play_phone_static()
 	else:
@@ -235,6 +238,15 @@ func _on_world_zone(zone: String, x: float, z: float) -> void:
 	var finale: bool = zone == "village" and bool(state["flags"].has("flag_ready_final_gate"))
 	state["day_time_label"] = "清晨七点前 · 灰色阴天" if finale else str(Data.zone(zone).get("timeLabel", ""))
 	sound.set_zone(zone)
+	_after_state_changed()
+
+func _on_dialogue_break_requested() -> void:
+	if str(state.get("active_dialogue_node_id", "")) == "":
+		return
+	state["active_dialogue_node_id"] = null
+	state["active_interactable_id"] = null
+	state["last_roll"] = null
+	world.set_active_interaction("")
 	_after_state_changed()
 
 func _on_world_moved(x: float, z: float) -> void:
@@ -278,12 +290,18 @@ func _select_choice(payload: Variant) -> void:
 		sound.play_dialogue_click()
 	if bool(result.get("scene_changed", false)):
 		world.game_state = state
+		world.set_active_interaction("")
 		var teleport: Variant = result.get("teleport_to", null)
 		var spawn: Variant = teleport if teleport is Dictionary else Vector2(float(state.get("player_x", 0)), float(state.get("player_z", 0)))
 		world.load_scene(str(state.get("scene", "district")), state["flags"].has("flag_ready_final_gate"), spawn)
 	elif result.get("teleport_to", null) is Dictionary:
 		var target := _dict(result["teleport_to"])
 		world.teleport_player(float(target.get("x", 0)), float(target.get("z", 0)))
+	var active_id: Variant = state.get("active_interactable_id", null)
+	if str(state.get("active_dialogue_node_id", "")) == "" or active_id == null:
+		world.set_active_interaction("")
+	else:
+		world.set_active_interaction(str(active_id))
 	if str(state.get("phase", "")) == "gameover":
 		current_modal = "ending"
 		ui.show_ending()
