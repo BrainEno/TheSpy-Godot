@@ -49,8 +49,14 @@ func _test_content_graph() -> void:
 		_check(Data.node(str(item.get("dialogueNodeId", ""))).size() > 0, "interactable route resolves: " + str(item.get("id", "")))
 		for condition in item.get("conditionalDialogue", []):
 			_check(Data.node(str(condition.get("nodeId", ""))).size() > 0, "conditional route resolves on " + str(item.get("id", "")))
+	var choice_count := 0
+	var check_count := 0
 	for node_id in Data.get_section("dialogue_nodes").keys():
 		var node := Data.node(str(node_id))
+		choice_count += node.get("choices", []).size()
+		for choice in node.get("choices", []):
+			if choice.has("check"):
+				check_count += 1
 		if str(node.get("onEnterClue", "")) != "":
 			_check(not Data.clue(str(node["onEnterClue"])).is_empty(), "node clue resolves: " + str(node_id))
 		if str(node.get("onEnterItem", "")) != "":
@@ -72,6 +78,8 @@ func _test_content_graph() -> void:
 				_check(not Data.thought(str(choice["unlockThought"])).is_empty(), "choice thought resolves")
 			if str(choice.get("triggerEnding", "")) != "":
 				_check(not Data.ending(str(choice["triggerEnding"])).is_empty(), "choice ending resolves")
+	_check(choice_count == 114, "all 114 dialogue choices are present")
+	_check(check_count == 8, "all 8 skill checks are present")
 
 func _test_all_content_execution() -> void:
 	for node_id in Data.get_section("dialogue_nodes").keys():
@@ -81,10 +89,26 @@ func _test_all_content_execution() -> void:
 		var opened := Rules.open_dialogue_node(initial, str(node_id), "test_interactable", null)
 		_check(str(opened.get("active_dialogue_node_id", "")) == str(node_id), "open every dialogue node: " + str(node_id))
 		for choice in Data.node(str(node_id)).get("choices", []):
+			var choice_id := str(choice.get("id", ""))
 			for dice in [[6, 6], [1, 1]]:
 				var result := Rules.apply_dialogue_choice(opened, choice, null, dice)
-				_check(result.has("next_state") and result["next_state"] is Dictionary, "execute choice " + str(choice.get("id", "")) + " with " + str(dice))
-				_check(result.has("roll") and result.has("scene_changed") and result.has("teleport_to"), "choice result shape: " + str(choice.get("id", "")))
+				_check(result.has("next_state") and result["next_state"] is Dictionary, "execute choice " + choice_id + " with " + str(dice))
+				_check(result.has("roll") and result.has("scene_changed") and result.has("teleport_to"), "choice result shape: " + choice_id)
+				var next_state: Dictionary = result["next_state"]
+				if choice.has("check"):
+					var check: Dictionary = choice["check"]
+					var expected_node := str(check.get("successNodeId", "")) if dice[0] == 6 else str(check.get("failNodeId", ""))
+					_check(Rules.as_text(next_state.get("active_dialogue_node_id")) == expected_node, "check routes to its result node: " + choice_id)
+				elif str(choice.get("triggerEnding", "")) != "":
+					_check(str(next_state.get("phase", "")) == "gameover" and str(next_state.get("ending_id", "")) == str(choice["triggerEnding"]), "ending choice reaches ending: " + choice_id)
+				elif str(choice.get("nextNodeId", "")) != "":
+					_check(Rules.as_text(next_state.get("active_dialogue_node_id")) == str(choice["nextNodeId"]), "choice routes to next node: " + choice_id)
+				elif bool(choice.get("closeDialogue", false)):
+					_check(next_state.get("active_dialogue_node_id") == null, "close choice clears dialogue: " + choice_id)
+				if not choice.has("check") and str(choice.get("transitionScene", "")) != "":
+					_check(bool(result["scene_changed"]) and str(next_state.get("scene", "")) == str(choice["transitionScene"]), "scene choice changes scene: " + choice_id)
+				if not choice.has("check") and choice.get("teleportTo", null) is Dictionary:
+					_check(result["teleport_to"] is Dictionary, "teleport choice returns destination: " + choice_id)
 
 func _test_initial_state() -> void:
 	var state := Rules.create_initial_game_state()
