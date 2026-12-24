@@ -22,9 +22,11 @@ jobs:
             https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
-          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          sudo install -m 755 "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" /usr/local/bin/godot
       - name: Verify engine
-        run: godot --version
+        run: |
+          command -v godot
+          godot --version
       - name: Import Godot resources
         run: godot --headless --path . --editor --import
       - name: Run GDScript rules tests
