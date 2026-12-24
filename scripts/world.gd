@@ -628,11 +628,22 @@ func set_active_interaction(interactable_id: String) -> void:
 			active_pose = "inspect_wall"
 
 func set_game_state(value: Dictionary) -> void:
+	var old_marker_ids: Array = []
+	for definition in marker_defs:
+		old_marker_ids.append(str(definition.get("id", "")))
+	var old_sketch_mode := sketch_mode
 	game_state = value
 	sketch_mode = bool(value.get("sketch_mode", false))
 	if world_root != null:
-		_refresh_markers()
-		_apply_sketch_materials()
+		var next_marker_ids: Array = []
+		for definition in Rules.get_scene_interactables(game_state, active_scene_id):
+			next_marker_ids.append(str(definition.get("id", "")))
+		# Dialogue, inventory and transcript updates do not change the 3D scene.
+		# Avoid destroying and recreating hundreds of render nodes on every click.
+		if old_marker_ids != next_marker_ids or old_sketch_mode != sketch_mode:
+			_refresh_markers()
+		if old_sketch_mode != sketch_mode:
+			_apply_sketch_materials()
 
 func set_phase(value: String) -> void:
 	phase = value

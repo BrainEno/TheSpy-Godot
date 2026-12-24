@@ -590,10 +590,18 @@ func _portrait_for_entry(entry: Dictionary) -> Dictionary:
 func refresh_markers() -> void:
 	if markers_layer == null or world == null:
 		return
+	var markers := world.get_markers()
+	var ids: Array = []
+	for marker in markers:
+		ids.append(str(marker.get("id", "")))
+	ids.sort()
+	var next_signature := "|".join(ids)
+	if next_signature == marker_signature:
+		return
 	for child in markers_layer.get_children():
 		child.queue_free()
 	marker_buttons.clear()
-	for marker in world.get_markers():
+	for marker in markers:
 		var id := str(marker.get("id", ""))
 		var button := Button.new()
 		button.text = "◆"
@@ -609,11 +617,7 @@ func refresh_markers() -> void:
 		button.pressed.connect(_on_button_pressed.bind("marker", id))
 		markers_layer.add_child(button)
 		marker_buttons[id] = button
-	var ids: Array = []
-	for marker in world.get_markers():
-		ids.append(str(marker.get("id", "")))
-	ids.sort()
-	marker_signature = "|".join(ids)
+	marker_signature = next_signature
 
 func _process(delta: float) -> void:
 	if bark_remaining > 0:
