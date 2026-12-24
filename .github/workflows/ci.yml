@@ -30,6 +30,15 @@ jobs:
       - name: Import Godot resources
         run: godot --headless --path . --editor --import
       - name: Run GDScript rules tests
-        run: godot --headless --path . --script res://tests/run_tests.gd
+        shell: bash
+        run: |
+          set +e
+          output="$(godot --headless --path . --script res://tests/run_tests.gd 2>&1)"
+          status=$?
+          printf '%s\n' "$output"
+          if [ "$status" -ne 0 ]; then
+            printf '%s' "$output" | python3 -c 'import sys; [print("::error::" + line.replace("%", "%25").replace("\\r", "%0D")) for line in sys.stdin.read().splitlines()]'
+            exit "$status"
+          fi
       - name: Run content integrity tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
