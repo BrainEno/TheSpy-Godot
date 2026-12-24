@@ -50,6 +50,11 @@ var detachment_label: Label
 var skill_label: Label
 var l_portrait: TextureRect
 var s_portrait: TextureRect
+var l_portrait_button: Button
+var s_portrait_button: Button
+var hud_toolbar: HBoxContainer
+var zone_toolbar: HBoxContainer
+var sketch_button: Button
 var bark_portrait: TextureRect
 var bark_title: Label
 var bark_text: Label
@@ -162,6 +167,25 @@ func _portrait_rect(parent: Node, path: String, width_value: float, height_value
 	parent.add_child(rect)
 	return rect
 
+func _portrait_button(parent: Node, path: String, width_value: float, height_value: float, action: String, payload: Variant) -> Button:
+	var button := Button.new()
+	button.flat = true
+	button.custom_minimum_size = Vector2(width_value, height_value)
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_stylebox_override("normal", _style(Color(0, 0, 0, 0), Color("756957"), 1, 0))
+	button.add_theme_stylebox_override("hover", _style(Color(0, 0, 0, 0), GOLD, 2, 0))
+	button.add_theme_stylebox_override("pressed", _style(Color(0, 0, 0, 0), RED, 2, 0))
+	button.pressed.connect(_on_button_pressed.bind(action, payload))
+	parent.add_child(button)
+	var rect := TextureRect.new()
+	rect.texture = _texture(path)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(rect)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return button
+
 func _build_title() -> void:
 	title_layer = Control.new()
 	title_layer.name = "TitleScreen"
@@ -233,8 +257,10 @@ func _build_hud() -> void:
 	var status_row := HBoxContainer.new()
 	status_row.add_theme_constant_override("separation", 8)
 	status_panel.add_child(status_row)
-	l_portrait = _portrait_rect(status_row, "res://assets/portraits/expr_portrait_l_1797856477347.jpg", 70, 94)
-	s_portrait = _portrait_rect(status_row, "res://assets/portraits/expr_portrait_s_1797856479700.jpg", 58, 82)
+	l_portrait_button = _portrait_button(status_row, "res://assets/portraits/expr_portrait_l_1797856477347.jpg", 70, 94, "notebook_tab", "skills")
+	l_portrait = l_portrait_button.get_child(0) as TextureRect
+	s_portrait_button = _portrait_button(status_row, "res://assets/portraits/expr_portrait_s_1797856479700.jpg", 58, 82, "partner", null)
+	s_portrait = s_portrait_button.get_child(0) as TextureRect
 	var meters := VBoxContainer.new()
 	meters.custom_minimum_size = Vector2(190, 98)
 	meters.add_theme_constant_override("separation", 3)
@@ -245,7 +271,21 @@ func _build_hud() -> void:
 	detachment_bar = _make_meter(meters, Color("63b0b5"))
 	skill_label = _label(meters, "地面 4  影子 4  停驻 3  疑心 3", 11, MUTED_INK)
 	task_label = _label(hud_layer, "", 13, Color("d8cfc0"), true)
-	_fixed(task_label, 760, 628, 490, 70)
+	_fixed(task_label, 600, 548, 650, 48)
+	zone_toolbar = HBoxContainer.new()
+	_fixed(zone_toolbar, 600, 600, 660, 34)
+	zone_toolbar.add_theme_constant_override("separation", 4)
+	hud_layer.add_child(zone_toolbar)
+	for item in [["rental", "出租屋"], ["street", "街区"], ["underpass", "桥洞"], ["railway", "荒草铁道"], ["village", "村口"], ["house", "老屋"]]:
+		_button(zone_toolbar, str(item[1]), "zone_jump", str(item[0])).custom_minimum_size = Vector2(96, 32)
+	hud_toolbar = HBoxContainer.new()
+	_fixed(hud_toolbar, 600, 644, 660, 44)
+	hud_toolbar.add_theme_constant_override("separation", 5)
+	hud_layer.add_child(hud_toolbar)
+	for item in [["tasks", "任务"], ["items", "物品"], ["thoughts", "思绪"], ["skills", "声部"]]:
+		_button(hud_toolbar, str(item[1]), "notebook_tab", str(item[0])).custom_minimum_size = Vector2(82, 38)
+	sketch_button = _button(hud_toolbar, "勘察高亮 [Tab]", "toggle_sketch")
+	sketch_button.custom_minimum_size = Vector2(154, 38)
 	# Non-blocking passive skill bark.
 	bark_panel = PanelContainer.new()
 	_fixed(bark_panel, 370, 18, 540, 88)
@@ -401,6 +441,16 @@ func refresh_hud() -> void:
 		if not bool(task.get("completed", false)):
 			active_count += 1
 	task_label.text = "当前任务 %d  ·  线索 %d/%d  ·  技能点 %d\nN 笔记本  ·  Tab 凝视  ·  E 勘察  ·  Esc 暂停" % [active_count, state.get("clues", []).size(), Data.get_section("clues").size(), int(state.get("skill_points", 0))]
+	var dialogue_open := Rules.as_text(state.get("active_dialogue_node_id")) != ""
+	var show_play_controls := playing and not dialogue_open
+	if hud_toolbar != null:
+		hud_toolbar.visible = show_play_controls
+	if zone_toolbar != null:
+		zone_toolbar.visible = show_play_controls
+	if s_portrait_button != null:
+		s_portrait_button.visible = show_play_controls and str(state.get("scene", "rental")) != "house"
+	if sketch_button != null:
+		sketch_button.text = "退出高亮 [Tab]" if bool(state.get("sketch_mode", false)) else "勘察高亮 [Tab]"
 	sketch_frame.visible = bool(state.get("sketch_mode", false)) and str(state.get("phase", "")) == "playing"
 
 func refresh_dialogue() -> void:
@@ -790,28 +840,49 @@ func _on_slider_changed(value: float, key: String) -> void:
 	changed[key] = value
 	_emit("settings_change", changed)
 
+func _find_save_slot(slot_id: String) -> Dictionary:
+	for slot in save_slots:
+		var slot_dict := _dict(slot)
+		if str(slot_dict.get("slotId", slot_dict.get("slot_id", ""))) == slot_id:
+			return slot_dict
+	return {}
+
 func show_save_load(mode: String) -> void:
 	modal_mode = mode
 	modal_layer.visible = true
 	_clear_modal()
 	_label(modal_content, "存 档 · ARCHIVE" if mode == "save" else "载 入 · ARCHIVE", 12, MUTED_INK)
 	_label(modal_content, "保存进度" if mode == "save" else "载入游戏", 25, INK)
-	if mode == "save":
-		for index in range(4):
-			var slot_id := "slot_" + str(index + 1)
-			_button(modal_content, "保存到slot %d" % (index + 1), "save_slot", {"slot_id": slot_id, "label": "存档 %d" % (index + 1)})
-	else:
-		if save_slots.is_empty():
-			_label(modal_content, "暂无档案。先开始一段调查并保存进度。", 15, MUTED_INK, true)
-		for slot in save_slots:
-			var slot_dict := _dict(slot)
-			var slot_id := str(slot_dict.get("slotId", slot_dict.get("slot_id", "")))
-			var copy := _paper_panel(modal_content)
-			_label(copy, str(slot_dict.get("label", slot_id)), 17, Color("191815"))
-			_label(copy, "%s  ·  %s  ·  线索 %d  ·  %s" % [str(slot_dict.get("scene", "")), str(slot_dict.get("savedAt", slot_dict.get("saved_at", ""))), int(slot_dict.get("cluesCount", slot_dict.get("clues_count", 0))), str(slot_dict.get("playSeconds", slot_dict.get("play_seconds", 0))) + " 秒"], 12, Color("6b6254"))
-			var row := HBoxContainer.new()
-			copy.add_child(row)
-			_button(row, "载入", "load_slot", slot_dict)
+	var fixed_slots := [
+		{"id": "autosave", "label": "自动勘察记录", "auto": true},
+		{"id": "slot_1", "label": "手动档案 · 壹"},
+		{"id": "slot_2", "label": "手动档案 · 贰"},
+		{"id": "slot_3", "label": "手动档案 · 叁"},
+	]
+	for definition in fixed_slots:
+		var slot_id := str(definition["id"])
+		if mode == "save" and bool(definition.get("auto", false)):
+			continue
+		var slot_label := str(definition["label"])
+		var existing := _find_save_slot(slot_id)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		modal_content.add_child(row)
+		var copy := VBoxContainer.new()
+		copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(copy)
+		_label(copy, slot_label, 15, INK)
+		if existing.is_empty():
+			_label(copy, "空白档案位", 12, MUTED_INK)
+		else:
+			var seconds := int(existing.get("playSeconds", existing.get("play_seconds", 0)))
+			_label(copy, "%s · 线索 %d · %02d:%02d" % [str(existing.get("scene", "")), int(existing.get("cluesCount", existing.get("clues_count", 0))), floori(float(seconds) / 60.0), seconds % 60], 12, MUTED_INK)
+		if mode == "save":
+			_button(row, "覆盖保存" if not existing.is_empty() else "写入档案", "save_slot", {"slot_id": slot_id, "label": slot_label})
+		else:
+			var load_button := _button(row, "载入", "load_slot", existing)
+			load_button.disabled = existing.is_empty()
+		if not existing.is_empty():
 			_button(row, "删除", "delete_slot", slot_id)
 	_button(modal_content, "返回", "save_close")
 

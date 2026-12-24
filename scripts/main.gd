@@ -12,6 +12,8 @@ const SoundScript = preload("res://scripts/sound_engine.gd")
 const SETTINGS_PATH := "user://the_spy_settings_v4.json"
 const SAVE_PATH := "user://the_spy_save_slots_v4.json"
 
+var settings_path := SETTINGS_PATH
+var save_path := SAVE_PATH
 var state: Dictionary = {}
 var settings: Dictionary = {}
 var save_slots: Array = []
@@ -27,8 +29,8 @@ var autosave_accum := 0.0
 func _ready() -> void:
 	Data.ensure_loaded()
 	state = Rules.create_initial_game_state()
-	settings = Rules.parse_settings(_read_text(SETTINGS_PATH))
-	save_slots = Rules.parse_save_slots(_read_text(SAVE_PATH))
+	settings = Rules.parse_settings(_read_text(settings_path))
+	save_slots = Rules.parse_save_slots(_read_text(save_path))
 	sound = SoundScript.new()
 	sound.name = "SoundEngine"
 	add_child(sound)
@@ -115,9 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if str(state.get("phase", "")) != "playing" or current_modal != "":
 		return
 	if key == KEY_TAB:
-		state["sketch_mode"] = not bool(state.get("sketch_mode", false))
-		sound.play_sketch_toggle(bool(state["sketch_mode"]))
-		_after_state_changed(false)
+		_toggle_sketch()
 		get_viewport().set_input_as_handled()
 	elif key == KEY_N:
 		_set_notebook_open(not notebook_open)
@@ -164,6 +164,10 @@ func _on_ui_action(action: String, payload: Variant) -> void:
 			_after_state_changed()
 		"marker":
 			world.walk_to_and_interact(str(payload))
+		"partner":
+			_on_partner_requested()
+		"toggle_sketch":
+			_toggle_sketch()
 		"notebook_close":
 			_set_notebook_open(false)
 		"notebook_tab":
@@ -206,6 +210,23 @@ func _on_ui_action(action: String, payload: Variant) -> void:
 			ui.settings = settings
 		_:
 			pass
+
+func _toggle_sketch() -> void:
+	if str(state.get("phase", "")) != "playing" or current_modal != "":
+		return
+	state["sketch_mode"] = not bool(state.get("sketch_mode", false))
+	sound.play_sketch_toggle(bool(state["sketch_mode"]))
+	_after_state_changed(false)
+
+func _on_partner_requested() -> void:
+	if str(state.get("phase", "")) != "playing" or current_modal != "" or notebook_open:
+		return
+	var target := "partner_s"
+	if str(state.get("scene", "")) == "rental":
+		target = "rental_s"
+	elif str(state.get("current_zone", "")) == "village":
+		target = "s_peering_wall"
+	world.walk_to_and_interact(target)
 
 func _on_world_interact(interactable_id: String) -> void:
 	if str(state.get("phase", "")) != "playing" or current_modal != "" or notebook_open:
@@ -276,10 +297,10 @@ func _check_passive_bark() -> void:
 	_after_state_changed()
 	ui.show_bark(bark)
 
-func _select_choice(payload: Variant) -> void:
+func _select_choice(payload: Variant, forced_dice: Array = []) -> void:
 	if not payload is Dictionary:
 		return
-	var result := Rules.apply_dialogue_choice(state, payload, null)
+	var result := Rules.apply_dialogue_choice(state, payload, null, forced_dice)
 	var next := _dict(result.get("next_state", state))
 	state = next
 	if result.get("roll", null) is Dictionary:
@@ -405,7 +426,7 @@ func _apply_settings(persist: bool) -> void:
 	if world != null:
 		world.set_settings(settings)
 	if persist:
-		_write_text(SETTINGS_PATH, JSON.stringify(settings))
+		_write_text(settings_path, JSON.stringify(settings))
 
 func _toggle_mute() -> void:
 	var is_muted := sound.toggle_mute()
@@ -436,8 +457,9 @@ func _jump_zone(zone_id: String) -> void:
 	current_modal = ""
 	ui.force_close_modal()
 	world.game_state = state
-	if world.active_scene_id != target_scene:
-		world.load_scene(target_scene, state["flags"].has("flag_ready_final_gate"), Vector2(x, z))
+	var wants_finale := target_scene == "district" and state["flags"].has("flag_ready_final_gate")
+	if world.active_scene_id != target_scene or bool(world.is_finale_sofa) != wants_finale:
+		world.load_scene(target_scene, wants_finale, Vector2(x, z))
 	else:
 		world.teleport_player(x, z)
 	sound.play_scene_transition()
@@ -456,7 +478,7 @@ func _save_slot(payload: Variant) -> void:
 		snapshot["player_x"] = position.x
 		snapshot["player_z"] = position.y
 	save_slots = Rules.upsert_save_slot(save_slots, slot_id, label, snapshot)
-	_write_text(SAVE_PATH, JSON.stringify(save_slots))
+	_write_text(save_path, JSON.stringify(save_slots))
 	sound.play_paper_flip()
 	current_modal = ""
 	ui.force_close_modal()
@@ -471,6 +493,7 @@ func _load_slot(payload: Variant) -> void:
 		return
 	var slot := _dict(payload)
 	var saved := _dict(slot.get("state", {}))
+	sound.play_paper_flip()
 	state = Rules.normalize_state(saved)
 	state["phase"] = "playing"
 	state["active_dialogue_node_id"] = null
@@ -483,19 +506,21 @@ func _load_slot(payload: Variant) -> void:
 	world.game_state = state
 	world.load_scene(str(state.get("scene", "rental")), state["flags"].has("flag_ready_final_gate"), Vector2(float(state.get("player_x", 0)), float(state.get("player_z", 0))))
 	sound.start_music()
+	sound.unlock_and_resume(true)
 	sound.set_zone(str(state.get("current_zone", "rental")))
 	_after_state_changed()
 
 func _delete_slot(slot_id: String) -> void:
+	var mode := ui.modal_mode
 	var filtered: Array = []
 	for slot in save_slots:
 		var data := _dict(slot)
 		if str(data.get("slotId", data.get("slot_id", ""))) != slot_id:
 			filtered.append(data)
 	save_slots = filtered
-	_write_text(SAVE_PATH, JSON.stringify(save_slots))
+	_write_text(save_path, JSON.stringify(save_slots))
 	sound.play_dialogue_click()
-	ui.show_save_load("load")
+	ui.show_save_load(mode if mode == "save" or mode == "load" else "load")
 	ui.refresh(state, settings, save_slots)
 
 func _autosave() -> void:
@@ -507,7 +532,7 @@ func _autosave() -> void:
 		snapshot["player_x"] = position.x
 		snapshot["player_z"] = position.y
 	save_slots = Rules.upsert_save_slot(save_slots, "autosave", "自动勘察记录", snapshot)
-	_write_text(SAVE_PATH, JSON.stringify(save_slots))
+	_write_text(save_path, JSON.stringify(save_slots))
 
 func _read_text(path: String) -> String:
 	if not FileAccess.file_exists(path):
