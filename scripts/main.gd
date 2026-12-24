@@ -125,7 +125,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key == KEY_E:
 		world.interact_nearest()
 		get_viewport().set_input_as_handled()
-	elif key >= KEY_1 and key <= KEY_6 and str(state.get("active_dialogue_node_id", "")) != "":
+	elif key >= KEY_1 and key <= KEY_6 and Rules.as_text(state.get("active_dialogue_node_id")) != "":
 		ui.activate_choice_index(key - KEY_1)
 		get_viewport().set_input_as_handled()
 
@@ -241,7 +241,7 @@ func _on_world_zone(zone: String, x: float, z: float) -> void:
 	_after_state_changed()
 
 func _on_dialogue_break_requested() -> void:
-	if str(state.get("active_dialogue_node_id", "")) == "":
+	if Rules.as_text(state.get("active_dialogue_node_id")) == "":
 		return
 	state["active_dialogue_node_id"] = null
 	state["active_interactable_id"] = null
@@ -263,7 +263,7 @@ func _on_footstep(surface: String) -> void:
 		sound.play_footstep(surface)
 
 func _check_passive_bark() -> void:
-	if str(state.get("phase", "")) != "playing" or current_modal != "" or notebook_open or str(state.get("active_dialogue_node_id", "")) != "":
+	if str(state.get("phase", "")) != "playing" or current_modal != "" or notebook_open or Rules.as_text(state.get("active_dialogue_node_id")) != "":
 		return
 	var bark := Rules.check_passive_bark(state, float(state.get("player_x", 0)), float(state.get("player_z", 0)))
 	if bark.is_empty():
@@ -298,7 +298,7 @@ func _select_choice(payload: Variant) -> void:
 		var target := _dict(result["teleport_to"])
 		world.teleport_player(float(target.get("x", 0)), float(target.get("z", 0)))
 	var active_id: Variant = state.get("active_interactable_id", null)
-	if str(state.get("active_dialogue_node_id", "")) == "" or active_id == null:
+	if Rules.as_text(state.get("active_dialogue_node_id")) == "" or active_id == null:
 		world.set_active_interaction("")
 	else:
 		world.set_active_interaction(str(active_id))
@@ -306,7 +306,7 @@ func _select_choice(payload: Variant) -> void:
 		current_modal = "ending"
 		ui.show_ending()
 	_after_state_changed()
-	if str(state.get("active_dialogue_node_id", "")) != "":
+	if Rules.as_text(state.get("active_dialogue_node_id")) != "":
 		var latest := _latest_speaker()
 		world.trigger_gesture_pulse(latest)
 

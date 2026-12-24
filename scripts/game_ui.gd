@@ -62,6 +62,7 @@ var notebook_content: VBoxContainer
 var notebook_title: Label
 var modal_content: VBoxContainer
 var marker_buttons: Dictionary = {}
+var marker_signature := ""
 var portrait_cache: Dictionary = {}
 
 func _ready() -> void:
@@ -405,7 +406,7 @@ func refresh_hud() -> void:
 func refresh_dialogue() -> void:
 	if dialogue_panel == null:
 		return
-	var node_id := str(state.get("active_dialogue_node_id", ""))
+	var node_id := Rules.as_text(state.get("active_dialogue_node_id"))
 	var dialogue_node := Data.node(node_id)
 	var is_open := node_id != "" and not dialogue_node.is_empty() and str(state.get("phase", "")) == "playing"
 	dialogue_panel.visible = is_open
@@ -493,7 +494,7 @@ func _add_transcript_line(line: Dictionary) -> void:
 
 func _visible_choices() -> Array:
 	var result: Array = []
-	var node_id := str(state.get("active_dialogue_node_id", ""))
+	var node_id := Rules.as_text(state.get("active_dialogue_node_id"))
 	var dialogue_node := Data.node(node_id)
 	for choice in _array(dialogue_node.get("choices", [])):
 		if Rules.is_choice_visible(state, _dict(choice)):
@@ -521,14 +522,18 @@ func _portrait_for_entry(entry: Dictionary) -> Dictionary:
 		return {"path": paths.get(skill_id, paths["groundology"]), "caption": speaker}
 	if kind == "S" or speaker.begins_with("S"):
 		return {"path": "res://assets/portraits/expr_portrait_s_1797856479700.jpg", "caption": "S（搭档）"}
-	if kind == "bureau" or speaker.contains("第四局") or speaker.contains("总机") or speaker.contains("女上司") or speaker.contains("上级"):
-		return {"path": "res://assets/portraits/expr_portrait_bureau_1797861542829.jpg", "caption": speaker}
+	if kind == "bureau" or (kind == "npc" and (speaker.contains("总机") or speaker.contains("第四局") or speaker.contains("电话") or speaker.contains("女上司") or speaker.contains("上级"))):
+		return {"path": "res://assets/portraits/expr_portrait_bureau_1797861542829.jpg", "caption": speaker if speaker != "" else "第四局 · 内线电台"}
 	if kind == "npc":
 		if speaker.contains("看门") or speaker.contains("村长"):
 			return {"path": "res://assets/portraits/expr_portrait_gatekeeper_1797856481721.jpg", "caption": speaker}
 		if speaker.contains("房东"):
 			return {"path": "res://assets/portraits/expr_portrait_landlord_1797861545030.jpg", "caption": speaker}
-		return {"path": "res://assets/portraits/expr_portrait_passerby_1797856481976.jpg", "caption": speaker}
+		return {"path": "res://assets/portraits/expr_portrait_passerby_1797856481976.jpg", "caption": speaker if speaker != "" else "街面行人"}
+	if kind == "meta":
+		if speaker.contains("第四局") or speaker.contains("总机") or speaker.contains("加密"):
+			return {"path": "res://assets/portraits/expr_portrait_bureau_1797861542829.jpg", "caption": speaker}
+		return {"path": "res://assets/portraits/portrait_voice_paranoia_1797854245689.jpg", "caption": speaker if speaker != "" else "档案附注"}
 	return {"path": "res://assets/portraits/expr_portrait_l_1797856477347.jpg", "caption": "L（我）"}
 
 func refresh_markers() -> void:
@@ -553,6 +558,11 @@ func refresh_markers() -> void:
 		button.pressed.connect(_on_button_pressed.bind("marker", id))
 		markers_layer.add_child(button)
 		marker_buttons[id] = button
+	var ids: Array = []
+	for marker in world.get_markers():
+		ids.append(str(marker.get("id", "")))
+	ids.sort()
+	marker_signature = "|".join(ids)
 
 func _process(delta: float) -> void:
 	if bark_remaining > 0:
@@ -561,8 +571,16 @@ func _process(delta: float) -> void:
 			bark_panel.visible = false
 	if world == null or markers_layer == null:
 		return
-	var show_markers := str(state.get("phase", "")) == "playing" and str(state.get("active_dialogue_node_id", "")) == ""
-	for marker in world.get_markers():
+	var current_markers := world.get_markers()
+	var current_ids: Array = []
+	for marker in current_markers:
+		current_ids.append(str(marker.get("id", "")))
+	current_ids.sort()
+	if "|".join(current_ids) != marker_signature:
+		refresh_markers()
+		current_markers = world.get_markers()
+	var show_markers := str(state.get("phase", "")) == "playing" and Rules.as_text(state.get("active_dialogue_node_id")) == ""
+	for marker in current_markers:
 		var id := str(marker.get("id", ""))
 		if not marker_buttons.has(id):
 			continue
@@ -591,7 +609,7 @@ func show_bark(bark: Dictionary) -> void:
 	bark_title.text = "%s [%s · 被动检定通过]" % [str(skill.get("name", "")), str(skill.get("enName", ""))]
 	bark_title.add_theme_color_override("font_color", Color(str(skill.get("color", "#e06b58"))))
 	bark_text.text = "“" + str(bark.get("text", "")) + "”"
-	bark_panel.visible = str(state.get("active_dialogue_node_id", "")) == ""
+	bark_panel.visible = Rules.as_text(state.get("active_dialogue_node_id")) == ""
 
 func set_muted(value: bool) -> void:
 	muted = value
@@ -804,7 +822,7 @@ func show_ending() -> void:
 
 func _show_ending_content() -> void:
 	_clear_modal()
-	var ending := Data.ending(str(state.get("ending_id", "waterlogged_retirement")))
+	var ending := Data.ending(Rules.as_text(state.get("ending_id")) if Rules.as_text(state.get("ending_id")) != "" else "waterlogged_retirement")
 	if ending.is_empty():
 		ending = Data.ending("waterlogged_retirement")
 	_label(modal_content, str(ending.get("code", "")) + " · " + str(ending.get("subtitle", "")), 12, Color("6d6558"))

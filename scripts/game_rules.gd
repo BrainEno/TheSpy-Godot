@@ -70,6 +70,9 @@ static func _array(value: Variant) -> Array:
 static func _dict(value: Variant) -> Dictionary:
 	return value if value is Dictionary else {}
 
+static func as_text(value: Variant) -> String:
+	return "" if value == null else str(value)
+
 static func _add_unique(list: Array, value: Variant) -> Array:
 	if value == null or value == "":
 		return list

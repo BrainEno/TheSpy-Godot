@@ -41,6 +41,9 @@ var active_interactable_id := ""
 var active_pose := "none"
 var active_target_pos := Vector3.ZERO
 var companion_prone := false
+var is_finale_sofa := false
+var s_prone_state := "following"
+var s_prone_progress := 0.0
 var move_emit_accum := 0.0
 var step_accum := 0.0
 var anim_time := 0.0
@@ -212,6 +215,7 @@ func load_scene(scene_id: String, finale: bool = false, spawn_override: Variant 
 	_restore_materials()
 	original_materials.clear()
 	active_scene_id = scene_id
+	is_finale_sofa = scene_id == "district" and finale
 	active_interactable_id = ""
 	active_pose = "none"
 	active_target_pos = Vector3.ZERO
@@ -232,7 +236,8 @@ func load_scene(scene_id: String, finale: bool = false, spawn_override: Variant 
 		spawn = spawn_override
 	elif spawn_override is Dictionary:
 		spawn = Vector2(float(spawn_override.get("x", spawn.x)), float(spawn_override.get("z", spawn.y)))
-	player_pos = Vector3(spawn.x, 0, spawn.y)
+	var clamped_spawn: Dictionary = Rules.clamp_to_walk_bounds(scene_id, spawn.x, spawn.y, spawn.x, spawn.y)
+	player_pos = Vector3(float(clamped_spawn["x"]), 0, float(clamped_spawn["z"]))
 	companion_pos = player_pos + Vector3(-1.2, 0, 0.8)
 	click_target = null
 	pending_interact_id = ""
@@ -245,12 +250,48 @@ func load_scene(scene_id: String, finale: bool = false, spawn_override: Variant 
 		_:
 			_build_district(finale)
 	_refresh_markers()
+	_sync_companion_for_zone(active_zone, true)
 	_apply_sketch_materials()
-	companion_prone = scene_id == "district" and game_state.get("flags", []).has("flag_ready_final_gate")
 	player_rig.position = player_pos
 	companion_rig.position = companion_pos
-	companion_rig.visible = scene_id != "house" or bool(game_state.get("flags", []).has("flag_house_unlocked"))
 	_update_camera(1.0, true)
+
+func _sync_companion_for_zone(zone: String, snap_near_player: bool = true) -> void:
+	if active_scene_id == "house":
+		companion_rig.visible = false
+		s_prone_state = "following"
+		s_prone_progress = 0.0
+		companion_prone = false
+		return
+	companion_rig.visible = true
+	if active_scene_id == "rental":
+		s_prone_state = "following"
+		s_prone_progress = 0.0
+		companion_prone = false
+		companion_pos = Vector3(-0.4, 0.02, 2.2)
+		companion_yaw = -2.35
+		companion_rig.position = companion_pos
+		companion_rig.rotation.y = companion_yaw
+		return
+	if zone == "village" and is_finale_sofa:
+		s_prone_state = "following"
+		s_prone_progress = 0.0
+		companion_prone = false
+		companion_pos = Vector3(15.2, 0.08, -35.2)
+		companion_yaw = 1.2
+		companion_rig.position = companion_pos
+		companion_rig.rotation.y = companion_yaw
+		return
+	if zone != "village":
+		s_prone_state = "following"
+		s_prone_progress = 0.0
+	var distance := Vector2(companion_pos.x - player_pos.x, companion_pos.z - player_pos.z).length()
+	if snap_near_player or distance > 10.0:
+		companion_pos = player_pos + Vector3(-1.35, 0, 0.85)
+		companion_yaw = player_yaw
+		companion_rig.position = companion_pos
+		companion_rig.rotation.y = companion_yaw
+	companion_prone = s_prone_state != "following"
 
 func _build_rental() -> void:
 	var root := world_root
@@ -562,6 +603,8 @@ func set_active_interaction(interactable_id: String) -> void:
 			break
 	if interactable_id == "partner_s":
 		active_target_pos = companion_pos
+	if interactable_id == "s_peering_wall" and active_scene_id == "district" and not is_finale_sofa and s_prone_state == "following":
+		s_prone_state = "walking_to_ledge"
 	if interactable_id == "rental_phone":
 		active_target_pos = Vector3(-5.25, 0, 0.2)
 	elif interactable_id == "house_landline_phone":
@@ -616,49 +659,79 @@ func get_player_position() -> Vector2:
 	return Vector2(player_pos.x, player_pos.z)
 
 func teleport_player(x: float, z: float) -> void:
-	player_pos = Vector3(x, 0, z)
-	companion_pos = player_pos + Vector3(-1.2, 0, 0.8)
+	var clamped: Dictionary = Rules.clamp_to_walk_bounds(active_scene_id, x, z, x, z)
+	var target_x := float(clamped["x"])
+	var target_z := float(clamped["z"])
+	player_pos = Vector3(target_x, 0, target_z)
 	click_target = null
 	pending_interact_id = ""
-	active_zone = Rules.detect_district_zone(active_scene_id, x, z)
+	active_interactable_id = ""
+	active_pose = "none"
+	var next_zone := Rules.detect_district_zone(active_scene_id, target_x, target_z)
+	_sync_companion_for_zone(next_zone, true)
+	active_zone = next_zone
 	player_rig.position = player_pos
 	companion_rig.position = companion_pos
 	_update_camera(1.0, true)
-	zone_changed.emit(active_zone, x, z)
+	zone_changed.emit(active_zone, target_x, target_z)
+	player_moved.emit(target_x, target_z)
 
 func walk_to_and_interact(interactable_id: String) -> void:
+	if active_interactable_id != "" and active_interactable_id != interactable_id:
+		_break_dialogue_for_movement()
+	if interactable_id == "partner_s" and active_zone == "village" and (is_finale_sofa or s_prone_state != "following"):
+		return
 	for definition in marker_defs:
-		if str(definition.get("id", "")) == interactable_id:
+		if str(definition.get("id", "")) != interactable_id:
+			continue
+		var target_x := float(definition.get("x", player_pos.x))
+		var target_z := float(definition.get("z", player_pos.z))
+		var stop_distance := 1.25
+		match interactable_id:
+			"house_notebook_table":
+				target_x = 2.42
+				target_z = 1.38
+				stop_distance = 0.55
+			"house_sofa":
+				target_x = -0.2
+				target_z = 0.44
+				stop_distance = 0.55
+			"house_landline_phone":
+				target_x = -1.4
+				target_z = -3.75
+				stop_distance = 0.6
+			"rental_phone":
+				target_x = -4.42
+				target_z = 0.2
+				stop_distance = 0.6
+			"rental_landlord":
+				target_x = 0.55
+				target_z = -0.85
+				stop_distance = 0.8
+			"s_peering_wall":
+				target_x = 29.85
+				target_z = -43.0
+				stop_distance = 0.65
+				if active_scene_id == "district" and not is_finale_sofa and s_prone_state == "following":
+					s_prone_state = "walking_to_ledge"
+			"gatekeeper_post":
+				target_x = 17.4
+				target_z = -33.35
+				stop_distance = 0.7
+			"loose_bricks_spot":
+				stop_distance = 1.0
+			"partner_s":
+				target_x = companion_pos.x
+				target_z = companion_pos.z
+		var distance := Vector2(player_pos.x - target_x, player_pos.z - target_z).length()
+		if distance <= stop_distance + 0.35:
+			pending_interact_id = ""
+			click_target = null
+			interact_requested.emit(interactable_id)
+		else:
 			pending_interact_id = interactable_id
-			var target_x := float(definition.get("x", player_pos.x))
-			var target_z := float(definition.get("z", player_pos.z))
-			match interactable_id:
-				"house_notebook_table":
-					target_x = 2.42
-					target_z = 1.38
-				"house_sofa":
-					target_x = -0.2
-					target_z = 0.44
-				"house_landline_phone":
-					target_x = -1.4
-					target_z = -3.75
-				"rental_phone":
-					target_x = -4.42
-					target_z = 0.2
-				"rental_landlord":
-					target_x = 0.55
-					target_z = -0.85
-				"s_peering_wall":
-					target_x = 29.85
-					target_z = -43.0
-				"gatekeeper_post":
-					target_x = 17.4
-					target_z = -33.35
-				"partner_s":
-					target_x = companion_pos.x
-					target_z = companion_pos.z
 			click_target = Vector2(target_x, target_z)
-			return
+		return
 
 func interact_nearest() -> void:
 	var id := get_nearest_interactable()
@@ -668,19 +741,34 @@ func interact_nearest() -> void:
 func get_nearest_interactable() -> String:
 	var best := ""
 	var best_distance := INF
-	for definition in marker_defs:
-		var distance := Vector2(player_pos.x - float(definition.get("x", 0)), player_pos.z - float(definition.get("z", 0))).length()
+	for marker in get_markers():
+		var id := str(marker.get("id", ""))
+		var definition: Dictionary = {}
+		for item in marker_defs:
+			if str(item.get("id", "")) == id:
+				definition = item
+				break
+		if definition.is_empty():
+			continue
+		var distance := float(marker.get("distance", INF))
 		if distance <= float(definition.get("radius", 2.0)) + 0.35 and distance < best_distance:
-			best = str(definition.get("id", ""))
+			best = id
 			best_distance = distance
 	return best
 
 func get_markers() -> Array:
 	var result: Array = []
+	var max_range := 24.0 if active_scene_id == "house" or active_scene_id == "rental" else 36.0 if sketch_mode else 24.0
 	for definition in marker_defs:
 		var id := str(definition.get("id", ""))
-		var world_position := Vector3(float(definition.get("x", 0)), 1.5 if str(definition.get("kind", "")) != "ground" else 0.4, float(definition.get("z", 0)))
-		var distance := Vector2(player_pos.x - world_position.x, player_pos.z - world_position.z).length()
+		if id == "partner_s" and active_zone == "village" and (is_finale_sofa or s_prone_state != "following"):
+			continue
+		var marker_x := companion_pos.x if id == "partner_s" else float(definition.get("x", 0))
+		var marker_z := companion_pos.z if id == "partner_s" else float(definition.get("z", 0))
+		var world_position := Vector3(marker_x, 1.5 if str(definition.get("kind", "")) != "ground" else 0.4, marker_z)
+		var distance := Vector2(player_pos.x - marker_x, player_pos.z - marker_z).length()
+		if distance > max_range:
+			continue
 		result.append({
 			"id": id,
 			"label": str(definition.get("label", id)),
@@ -694,7 +782,7 @@ func get_markers() -> Array:
 	return result
 
 func trigger_gesture_pulse(speaker: String) -> void:
-	gesture_timer = 0.45
+	gesture_timer = 1.15
 	gesture_speaker = speaker
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -734,6 +822,48 @@ func _break_dialogue_for_movement() -> void:
 	active_pose = "none"
 	dialogue_break_requested.emit()
 
+func _interaction_destination(interactable_id: String) -> Vector2:
+	for definition in marker_defs:
+		if str(definition.get("id", "")) != interactable_id:
+			continue
+		var target := Vector2(float(definition.get("x", player_pos.x)), float(definition.get("z", player_pos.z)))
+		match interactable_id:
+			"house_notebook_table":
+				target = Vector2(2.42, 1.38)
+			"house_sofa":
+				target = Vector2(-0.2, 0.44)
+			"house_landline_phone":
+				target = Vector2(-1.4, -3.75)
+			"rental_phone":
+				target = Vector2(-4.42, 0.2)
+			"rental_landlord":
+				target = Vector2(0.55, -0.85)
+			"s_peering_wall":
+				target = Vector2(29.85, -43.0)
+			"gatekeeper_post":
+				target = Vector2(17.4, -33.35)
+			"partner_s":
+				target = Vector2(companion_pos.x, companion_pos.z)
+		return target
+	return Vector2(player_pos.x, player_pos.z)
+
+func _interaction_stop_distance(interactable_id: String) -> float:
+	match interactable_id:
+		"house_notebook_table", "house_sofa":
+			return 0.55
+		"house_landline_phone", "rental_phone":
+			return 0.6
+		"rental_landlord":
+			return 0.8
+		"s_peering_wall":
+			return 0.65
+		"gatekeeper_post":
+			return 0.7
+		"loose_bricks_spot":
+			return 1.0
+		_:
+			return 1.25
+
 func _process(delta: float) -> void:
 	anim_time += delta
 	if fan_rig != null:
@@ -757,23 +887,24 @@ func _process(delta: float) -> void:
 			var direction := (right * input_vector.x + forward * -input_vector.y).normalized()
 			_move_player(direction, delta)
 		elif click_target is Vector2:
+			if pending_interact_id == "partner_s":
+				click_target = _interaction_destination(pending_interact_id)
 			var target := click_target as Vector2
 			var offset := target - Vector2(player_pos.x, player_pos.z)
-			if offset.length() > 0.18:
+			var stop_at := _interaction_stop_distance(pending_interact_id) if pending_interact_id != "" else 0.18
+			if offset.length() > stop_at:
 				_break_dialogue_for_movement()
 				_move_player(offset.normalized(), delta)
 			else:
 				click_target = null
 		if pending_interact_id != "":
-			for definition in marker_defs:
-				if str(definition.get("id", "")) == pending_interact_id:
-					var distance := Vector2(player_pos.x - float(definition.get("x", 0)), player_pos.z - float(definition.get("z", 0))).length()
-					if distance <= maxf(0.9, float(definition.get("radius", 2.0)) * 0.72):
-						var id := pending_interact_id
-						pending_interact_id = ""
-						click_target = null
-						interact_requested.emit(id)
-					break
+			var destination := _interaction_destination(pending_interact_id)
+			var distance := Vector2(player_pos.x - destination.x, player_pos.z - destination.y).length()
+			if distance <= _interaction_stop_distance(pending_interact_id) + 0.35:
+				var id := pending_interact_id
+				pending_interact_id = ""
+				click_target = null
+				interact_requested.emit(id)
 	_update_companion(delta)
 	_update_camera(delta, false)
 	_animate_rigs()
@@ -801,20 +932,59 @@ func _move_player(direction: Vector2, delta: float) -> void:
 		var zone := Rules.detect_district_zone(active_scene_id, player_pos.x, player_pos.z)
 		if zone != active_zone:
 			active_zone = zone
+			_sync_companion_for_zone(zone, false)
 			zone_changed.emit(zone, player_pos.x, player_pos.z)
 
 func _update_companion(delta: float) -> void:
 	if not companion_rig.visible:
 		return
-	var follow := Rules.compute_companion_follow_target(player_pos.x, player_pos.z, player_yaw, companion_pos.x, companion_pos.z, 1.4)
+	if active_scene_id == "rental":
+		var look_x := 1.6 if active_interactable_id == "rental_landlord" else player_pos.x
+		var look_z := -1.6 if active_interactable_id == "rental_landlord" else player_pos.z
+		var look_offset := Vector2(look_x - companion_pos.x, look_z - companion_pos.z)
+		if look_offset.length() > 0.15:
+			companion_yaw = lerp_angle(companion_yaw, atan2(look_offset.x, look_offset.y), 1.0 - exp(-7.0 * delta))
+		return
+	if active_scene_id != "district":
+		return
+	if active_zone == "village" and is_finale_sofa:
+		return
+	if active_zone == "village" and not is_finale_sofa and s_prone_state == "following":
+		if (player_pos.x > 21.5 and player_pos.z < -36.5) or active_interactable_id == "s_peering_wall" or pending_interact_id == "s_peering_wall":
+			s_prone_state = "walking_to_ledge"
+	if s_prone_state == "walking_to_ledge":
+		var ledge := Vector3(31.2, 0.08, -43.0)
+		var ledge_offset := Vector2(ledge.x - companion_pos.x, ledge.z - companion_pos.z)
+		if ledge_offset.length() <= 0.32:
+			companion_pos = ledge
+			s_prone_state = "dropping"
+			s_prone_progress = 0.0
+		else:
+			var direction := ledge_offset.normalized()
+			companion_pos += Vector3(direction.x, 0, direction.y) * minf(ledge_offset.length(), delta * 5.4)
+			companion_yaw = lerp_angle(companion_yaw, atan2(direction.x, direction.y), 1.0 - exp(-11.0 * delta))
+		companion_prone = s_prone_state != "following"
+		return
+	if s_prone_state == "dropping" or s_prone_state == "prone":
+		companion_prone = true
+		if s_prone_state == "dropping":
+			s_prone_progress = minf(1.0, s_prone_progress + delta / 1.35)
+			if s_prone_progress >= 1.0:
+				s_prone_state = "prone"
+		companion_yaw = lerp_angle(companion_yaw, PI * 0.5, 1.0 - exp(-10.0 * delta))
+		return
+	companion_prone = false
+	if active_interactable_id != "":
+		return
+	var follow := Rules.compute_companion_follow_target(player_pos.x, player_pos.z, player_yaw, companion_pos.x, companion_pos.z, 1.45)
 	if bool(follow.get("should_move", false)):
 		var target := Vector2(float(follow["target_x"]), float(follow["target_z"]))
 		var offset := target - Vector2(companion_pos.x, companion_pos.z)
 		if offset.length() > 0.08:
 			var direction := offset.normalized()
-			companion_pos += Vector3(direction.x, 0, direction.y) * minf(offset.length(), delta * 3.5)
-			companion_yaw = atan2(direction.x, direction.y)
-			companion_rig.rotation.y = companion_yaw
+			var friction := Rules.get_terrain_friction(active_scene_id, companion_pos.x, companion_pos.z)
+			companion_pos += Vector3(direction.x, 0, direction.y) * minf(offset.length(), delta * 5.2 * float(friction.get("speed_multiplier", 1.0)))
+			companion_yaw = lerp_angle(companion_yaw, atan2(direction.x, direction.y), 1.0 - exp(-12.0 * delta))
 
 func _update_camera(delta: float, immediate: bool) -> void:
 	if camera == null or player_rig == null:
@@ -843,14 +1013,33 @@ func _update_camera(delta: float, immediate: bool) -> void:
 
 func _animate_rigs() -> void:
 	var bob := sin(anim_time * 8.0) * 0.018
-	player_rig.position = player_pos + Vector3(0, bob, 0)
+	var player_pitch := 0.0
+	var player_lift := 0.0
+	var player_height := 1.0
+	match active_pose:
+		"crouch_ground":
+			player_pitch = 0.28
+			player_height = 0.78
+		"inspect_notebook", "use_phone":
+			player_pitch = 0.12
+		"sit_sofa":
+			player_pitch = -0.12
+			player_lift = 0.24
+			player_height = 0.78
+		"peer_ledge":
+			player_pitch = 0.18
+		"lean_talk":
+			player_pitch = 0.06
+	player_rig.position = player_pos + Vector3(0, bob + player_lift, 0)
+	player_rig.rotation = Vector3(player_pitch, player_yaw, 0)
+	player_rig.scale = Vector3(1.0, player_height, 1.0)
+	var prone_pitch := 1.3 * maxf(0.2, s_prone_progress) if companion_prone else 0.0
 	companion_rig.position = companion_pos + Vector3(0, -bob, 0)
+	companion_rig.rotation = Vector3(prone_pitch, companion_yaw, 0)
+	companion_rig.scale = Vector3.ONE
 	if gesture_timer > 0:
 		var rig := companion_rig if gesture_speaker == "S" else player_rig
-		rig.scale = Vector3.ONE * (1.0 + sin(gesture_timer * 18.0) * 0.025)
-	else:
-		player_rig.scale = Vector3.ONE
-		companion_rig.scale = Vector3.ONE
+		rig.scale = rig.scale * (1.0 + sin(gesture_timer * 18.0) * 0.025)
 
 func _update_hover() -> void:
 	if camera == null or not is_inside_tree():
