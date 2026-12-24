@@ -24,6 +24,12 @@ func _run() -> void:
 		quit(1)
 		return
 	var app := packed.instantiate()
+	if app.get_script() == null:
+		_check(false, "main script compiles")
+		app.queue_free()
+		await process_frame
+		quit(1)
+		return
 	root.add_child(app)
 	await process_frame
 	await process_frame

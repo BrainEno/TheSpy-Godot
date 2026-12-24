@@ -421,6 +421,7 @@ func refresh(value: Dictionary, new_settings: Dictionary, new_saves: Array) -> v
 func refresh_hud() -> void:
 	if top_left_label == null:
 		return
+	var playing: bool = str(state.get("phase", "")) == "playing"
 	var day := int(state.get("day", 1))
 	var time := str(state.get("time_of_day", "16:40"))
 	top_left_label.text = Rules.format_day_label(day, time)
@@ -441,8 +442,8 @@ func refresh_hud() -> void:
 		if not bool(task.get("completed", false)):
 			active_count += 1
 	task_label.text = "当前任务 %d  ·  线索 %d/%d  ·  技能点 %d\nN 笔记本  ·  Tab 凝视  ·  E 勘察  ·  Esc 暂停" % [active_count, state.get("clues", []).size(), Data.get_section("clues").size(), int(state.get("skill_points", 0))]
-	var dialogue_open := Rules.as_text(state.get("active_dialogue_node_id")) != ""
-	var show_play_controls := playing and not dialogue_open
+	var dialogue_open: bool = Rules.as_text(state.get("active_dialogue_node_id")) != ""
+	var show_play_controls: bool = playing and not dialogue_open
 	if hud_toolbar != null:
 		hud_toolbar.visible = show_play_controls
 	if zone_toolbar != null:

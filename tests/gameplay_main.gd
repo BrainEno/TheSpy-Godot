@@ -41,6 +41,12 @@ func _run() -> void:
 		quit(1)
 		return
 	var app := packed.instantiate()
+	if app.get_script() == null:
+		_check(false, "main script compiles for gameplay")
+		app.queue_free()
+		await process_frame
+		quit(1)
+		return
 	app.settings_path = "user://the_spy_gameplay_test_settings.json"
 	app.save_path = "user://the_spy_gameplay_test_saves.json"
 	_remove_user_file(app.settings_path)
