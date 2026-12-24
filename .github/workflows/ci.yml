@@ -55,12 +55,20 @@ jobs:
         shell: bash
         run: |
           set +e
-          output="$(timeout 120s godot --headless --path . --script res://tests/gameplay_main.gd 2>&1)"
+          output="$(timeout 60s godot --headless --path . --script res://tests/gameplay_main.gd 2>&1)"
           status=$?
-          printf '%s\n' "$output"
+          printf '%s\n' "$output" | tee "$RUNNER_TEMP/gameplay.log"
           if [ "$status" -ne 0 ]; then
             printf '%s' "$output" | python3 -c 'import sys; [print("::error::" + line.replace("%", "%25").replace("\\r", "%0D")) for line in sys.stdin.read().splitlines()]'
             exit "$status"
           fi
+      - name: Upload gameplay diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/gameplay.log
+          if-no-files-found: ignore
+          retention-days: 1
       - name: Run content integrity tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
