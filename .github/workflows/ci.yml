@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          output="$(timeout 180s godot --headless --audio-driver Dummy --rendering-driver dummy --path . --script res://tests/gameplay_main.gd 2>&1)"
+          output="$(timeout 180s godot --headless --audio-driver Dummy --rendering-method gl_compatibility --path . --script res://tests/gameplay_main.gd 2>&1)"
           status=$?
           printf '%s\n' "$output" | tee "$RUNNER_TEMP/gameplay.log"
           if [ "$status" -ne 0 ]; then
